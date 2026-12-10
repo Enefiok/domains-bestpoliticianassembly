@@ -234,6 +234,9 @@ function buildApprovalEmail(array $d): string
         $termsSections = [];
     }
 
+    // Terms hidden until finished. Delete the next line to show them again.
+    $termsIntro = $termsSections = [];
+
     // "{click here}" inside any clause becomes a link to the visa page
     $visaUrl  = !empty($d['visa_url']) ? (string)$d['visa_url'] : ($siteUrl . '/get-visa.html');
     $visaLink = '<a href="' . h($visaUrl) . '" style="color:' . $link . ';font-weight:bold;">click here</a>';
@@ -299,7 +302,7 @@ function buildApprovalEmail(array $d): string
 
       <!-- Terms and conditions -->
       <tr><td style="padding:24px 20px 10px;font-size:12px;line-height:1.6;color:#111111;text-align:justify;">
-        <p style="margin:0 0 12px;font-size:20px;font-weight:bold;text-align:center;color:<?= $table ?>;">TERMS AND CONDITIONS</p>
+        <?php if ($termsSections): ?><p style="margin:0 0 12px;font-size:20px;font-weight:bold;text-align:center;color:<?= $table ?>;">TERMS AND CONDITIONS</p><?php endif; ?>
         <?php foreach ($termsIntro as $para): ?>
         <p style="margin:0 0 12px;font-size:12px;text-align:justify;"><?= h($para) ?></p>
         <?php endforeach; ?>
