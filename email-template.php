@@ -26,7 +26,7 @@ function bpPaymentUrl(array $d): string
     }
 
     $pages = [
-        'KUALA'     => 'payment-kuala.html',
+        'BANGKOK'   => 'payment-bangkok.html',
         'BUCHAREST' => 'payment-bucharest.html',
         'BRUSSELS'  => 'payment-brussels.html',
     ];

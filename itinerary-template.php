@@ -22,12 +22,12 @@ if (!function_exists('h')) {
 
 // Venue for each city, shown in the Letter of Invitation.
 // Leave a venue as '' to show the city name instead. Later, type the real hotel or hall,
-// for example 'KUALA' => 'Hotel name, Kuala Lumpur'.
+// for example 'BANGKOK' => 'Hotel name, Bangkok'.
 // The key is a word that appears in the registration location (any capitals).
 function bpVenues(): array
 {
     return [
-        'KUALA'     => '',
+        'BANGKOK'   => '',
         'BUCHAREST' => '',
         'BRUSSELS'  => '',
     ];
