@@ -60,7 +60,7 @@ if ($firstName === '' || $lastName === '' || !filter_var($email, FILTER_VALIDATE
     fail('Please go back and check your name and email address.');
 }
 
-// "KUALA LUMPUR (24th-27 March, 2027)"  ->  location + date
+// "BANGKOK, THAILAND (2ND-4TH MARCH, 2027)"  ->  location + date
 $destination = field('Selected_Destination');
 $location    = $destination;
 $eventDate   = '';
