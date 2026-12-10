@@ -58,10 +58,10 @@ function defaultItineraryProgram(): array
             'title' => 'DAY 1',
             'date'  => '',
             'rows'  => [
-                ['time' => '11:00', 'title' => 'Arrival and Airport Assistance', 'desc' => 'TODO: replace with the real programme.', 'basic' => false, 'non' => false, 'acc' => true],
-                ['time' => '15:00', 'title' => 'Hotel Check-In',                 'desc' => 'TODO: sample row.',                       'basic' => false, 'non' => false, 'acc' => true],
-                ['time' => '18:00', 'title' => 'Opening Session',                'desc' => 'TODO: sample row.',                       'basic' => true,  'non' => true,  'acc' => true],
-                ['time' => '20:00', 'title' => 'Welcome Dinner',                 'desc' => 'TODO: sample row.',                       'basic' => true,  'non' => true,  'acc' => true],
+                ['time' => '11:00', 'title' => 'Arrival and Airport Assistance', 'desc' => '', 'basic' => false, 'non' => false, 'acc' => true],
+                ['time' => '15:00', 'title' => 'Hotel Check-In',                 'desc' => '',                       'basic' => false, 'non' => false, 'acc' => true],
+                ['time' => '18:00', 'title' => 'Opening Session',                'desc' => '',                       'basic' => true,  'non' => true,  'acc' => true],
+                ['time' => '20:00', 'title' => 'Welcome Dinner',                 'desc' => '',                       'basic' => true,  'non' => true,  'acc' => true],
                 ['time' => '22:00', 'title' => 'Closing of Day 1',               'desc' => '',                                        'basic' => null,  'non' => null,  'acc' => null],
             ],
         ],
@@ -70,9 +70,9 @@ function defaultItineraryProgram(): array
             'date'  => '',
             'rows'  => [
                 ['time' => '07:00', 'title' => 'Breakfast',                      'desc' => '',                                        'basic' => false, 'non' => false, 'acc' => true],
-                ['time' => '09:00', 'title' => 'Session One',                    'desc' => "TODO: sample row.\nSecond line of detail.", 'basic' => true,  'non' => true,  'acc' => true],
+                ['time' => '09:00', 'title' => 'Session One',                    'desc' => '', 'basic' => true,  'non' => true,  'acc' => true],
                 ['time' => '12:30', 'title' => 'Lunch',                          'desc' => '',                                        'basic' => false, 'non' => true,  'acc' => true],
-                ['time' => '14:00', 'title' => 'Session Two',                    'desc' => 'TODO: sample row.',                       'basic' => true,  'non' => true,  'acc' => true],
+                ['time' => '14:00', 'title' => 'Session Two',                    'desc' => '',                       'basic' => true,  'non' => true,  'acc' => true],
                 ['time' => '18:00', 'title' => 'Closing of Day 2',               'desc' => '',                                        'basic' => null,  'non' => null,  'acc' => null],
             ],
         ],
@@ -80,9 +80,9 @@ function defaultItineraryProgram(): array
             'title' => 'DAY 3',
             'date'  => '',
             'rows'  => [
-                ['time' => '09:00', 'title' => 'Closing Ceremony',               'desc' => 'TODO: sample row.',                       'basic' => true,  'non' => true,  'acc' => true],
+                ['time' => '09:00', 'title' => 'Closing Ceremony',               'desc' => '',                       'basic' => true,  'non' => true,  'acc' => true],
                 ['time' => '12:00', 'title' => 'Farewell Lunch',                 'desc' => '',                                        'basic' => false, 'non' => true,  'acc' => true],
-                ['time' => '13:00', 'title' => 'Check-Out and Departure Transfer', 'desc' => 'TODO: sample row.',                     'basic' => false, 'non' => false, 'acc' => true],
+                ['time' => '13:00', 'title' => 'Check-Out and Departure Transfer', 'desc' => '',                     'basic' => false, 'non' => false, 'acc' => true],
             ],
         ],
     ];
