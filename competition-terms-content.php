@@ -15,14 +15,14 @@ if (!defined('APP_MAIL')) {
 return [
     // Double quotes here so \u{2014} (em dash) and \u{2013} (en dash) are written as escapes:
     // no special characters in this file, so it cannot be corrupted by an editor or PowerShell.
-    'heading' => "TERMS AND CONDITIONS \u{2014} BEST POLITICIANS ASSEMBLY PITCH COMPETITION BANGKOK, 26\u{2013}28 February 2027",
+    'heading' => "TERMS AND CONDITIONS \u{2014} BEST POLITICIANS ASSEMBLY PITCH COMPETITION BANGKOK, April 2-4, 2027",
     'intro'   => 'By submitting an application, the applicant agrees to the following terms:',
 
     'sections' => [
         [
             'title'   => '1. Eligibility',
             'clauses' => [
-                ['1.1', 'Applicants must be 16 years or older.'],
+                ['1.1', 'Applicants must be between 16 and 50 years old, and must be an entrepreneur, aspiring leader, journalist or aspiring politician.'],
                 ['1.2', 'Applicants must be a student or young leader from Nigeria or Sierra Leone, or as otherwise approved by the Organisation.'],
                 ['1.3', 'Applicants must provide accurate and verifiable personal information.'],
             ],
@@ -75,7 +75,7 @@ return [
             'clauses' => [
                 ['7.1', 'Selection will be based on application quality, number of valid endorsements, and pitch performance.'],
                 ['7.2', 'The decision of the Selection Committee is final.'],
-                ['7.3', 'Successful applicants will receive an official invitation letter for visa purposes. The Organisation does not guarantee visa approval.'],
+                ['7.3', 'Visa support and other support will be offered in the premium package.'],
             ],
         ],
         [

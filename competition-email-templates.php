@@ -132,7 +132,7 @@ function buildSupervisorEmail(array $d, array $app): array
 
     $b  = compEmailP(h("Dear Sir/ ma'am"));
     $b .= compEmailP('I hope you are well.');
-    $b .= compEmailP('My name is ' . $chair . ', and I am the Chairperson of the Scholarship of Best Politicians Assembly. We are organizing the International Leadership Training &amp; Summit in Bangkok, Thailand, 26-28 February 2027, for students and young leaders, entrepreneurs and aspiring politicians');
+    $b .= compEmailP('My name is ' . $chair . ', and I am the Chairperson of the Scholarship of Best Politicians Assembly. We are organizing the International Leadership Training &amp; Summit in Bangkok, Thailand, April 2-4, 2027, for students and young leaders, entrepreneurs and aspiring politicians');
     $b .= compEmailP('One of your students / mentees has applied to participate:');
     $b .= compEmailP('<strong>Applicant Details:</strong>', 'margin-bottom:6px;');
     $b .= compEmailDetails([
@@ -160,7 +160,7 @@ function buildSupervisorEmail(array $d, array $app): array
     $b .= compEmailP('Warm regards,');
     $b .= '<p style="margin:0;">' . $chair . '<br>Chairperson, Scholarship Board<br>Best Politicians Assembly<br>'
         . 'Website: <a href="' . $site . '" style="color:' . BP_NAVY . ';">' . $site . '</a><br>'
-        . 'Bangkok Summit: 26-28 February 2027 | ' . h($d['venue']) . '</p>';
+        . 'Bangkok Summit: April 2-4, 2027 | ' . h($d['venue']) . '</p>';
 
     return [
         'subject' => 'Verification Request: Identity & Enrollment Confirmation for ' . $full . ' - Best Politicians Assembly',
@@ -182,7 +182,7 @@ function buildApplicantConfirmEmail(array $d, array $app): array
     $contact = h($d['contact_email']);
 
     $b  = compEmailP('Dear ' . h($full) . ',');
-    $b .= compEmailP("Thank you for registering for the Best Politicians Assembly competition, Bangkok, 26\u{2013}28 February 2027.");
+    $b .= compEmailP("Thank you for registering for the Best Politicians Assembly competition, Bangkok, April 2-4, 2027.");
     $b .= compEmailP('Your registration has been received.');
     $b .= compEmailP('<strong>Registration Details:</strong>', 'margin-bottom:6px;');
     $b .= compEmailDetails([
@@ -196,7 +196,7 @@ function buildApplicantConfirmEmail(array $d, array $app): array
     $b .= '<ol style="margin:0 0 14px;padding-left:22px;">'
         . '<li style="margin:0 0 6px;"><strong>Verification:</strong> We will contact your supervisor / mentor to verify your identity. This may take 1-2 working days.</li>'
         . '<li style="margin:0 0 6px;"><strong>Confirmation:</strong> Once verified, you will receive your Official Confirmation Letter by email.</li>'
-        . '<li style="margin:0 0 6px;"><strong>Preparation:</strong> Please ensure your passport is valid for at least 6 months beyond February 2027.</li>'
+        . '<li style="margin:0 0 6px;"><strong>Preparation:</strong> Please ensure your passport is valid for at least 6 months beyond April 2027.</li>'
         . '<li style="margin:0 0 6px;">Please contact your supervisor, teacher and guidance to follow up on their email response.</li>'
         . '</ol>';
     $b .= compEmailP('Your Application ID will be required for all future correspondence. Please keep this email for your records.');

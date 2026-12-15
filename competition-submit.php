@@ -79,10 +79,10 @@ if (!$dob || $dob->format('Y-m-d') !== $dobRaw) {
 }
 $age = $dob->diff(new DateTimeImmutable('today'))->y;
 if ($dob > new DateTimeImmutable('today') || $age < 16) {
-    compFail('Applicants must be 16 years or older.');
+    compFail('Applicants must be between 16 and 50 years old.');
 }
-if ($age > 100) {
-    compFail('Please go back and check your date of birth.');
+if ($age > 50) {
+    compFail('Applicants must be between 16 and 50 years old.');
 }
 
 if ($institution === '' || $course === '' || $level === '') {
