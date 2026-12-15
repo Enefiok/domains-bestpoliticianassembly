@@ -6,7 +6,7 @@ if (!defined('APP_MAIL')) {
 }
 
 // ===== COMPANY COLOR (change it here and both emails update) =====
-// Deep blue taken from the Best Politician Assembly letterhead.
+// Deep blue taken from the Best Politicians Assembly letterhead.
 if (!defined('BP_NAVY')) {
     define('BP_NAVY', '#00005F');
 }
@@ -61,14 +61,14 @@ function bpButtonHtml(string $url, string $label, string $color): string
 // Payment heading + both tables. Used by BOTH emails.
 function paymentSectionHtml(string $table): string
 {
-    // TODO: ask your boss for the correct amounts and deadlines for each event.
-    // These are the London 2026 figures copied from the old email and are OUT OF DATE.
+    // Columns: BASIC, NON-ACCOMMODATION, ACCOMMODATION.
+    // The installments add up to the full prices (55+44=99, 80+75=155, 99+100=199).
     $fullPayment = [
-        ['FULL PAYMENT DEADLINE<br>05TH OCT, 2026', '$699', '$1199', '$1899'],
+        ['FULL PAYMENT DEADLINE<br>29TH JAN, 2027', '$99', '$155', '$199'],
     ];
     $installments = [
-        ['FIRST PAYMENT DEADLINE<br>05TH OCT, 2026', '-', '$699', '$999'],
-        ['SECOND PAYMENT DEADLINE<br>20TH OCT, 2026', '-', '$500', '$900'],
+        ['FIRST PAYMENT DEADLINE<br>12TH FEB, 2027',  '$55', '$80', '$99'],
+        ['SECOND PAYMENT DEADLINE<br>20TH FEB, 2027', '$44', '$75', '$100'],
     ];
 
     $th = "border:1px solid $table;background:$table;color:#ffffff;font-size:11px;font-weight:bold;padding:10px 6px;text-align:center;";
@@ -171,10 +171,10 @@ function buildApplicantEmail(array $d): string
       <tr><td align="center" style="padding:20px 20px 28px;font-size:14px;line-height:1.7;">
         <p style="margin:0 0 16px;font-weight:bold;">Please wait for further information through email or Social media handles of <?= $brand ?>.</p>
         <p style="margin:0 0 12px;">More Details : <a href="<?= h($d['site_url']) ?>" style="color:<?= $link ?>;font-weight:bold;"><?= h($d['site_url']) ?></a></p>
-        <p style="margin:0 0 12px;">Facebook : <a href="<?= h($d['facebook']) ?>" style="color:<?= $link ?>;font-weight:bold;">BestPoliticians</a></p>
-        <p style="margin:0 0 12px;">Instagram : <a href="<?= h($d['instagram']) ?>" style="color:<?= $link ?>;font-weight:bold;">@BestPoliticians</a></p>
+        <p style="margin:0 0 12px;">Facebook : <a href="<?= h($d['facebook']) ?>" style="color:<?= $link ?>;font-weight:bold;">Best Politicians Assembly</a></p>
+        <p style="margin:0 0 12px;">Instagram : <a href="<?= h($d['instagram']) ?>" style="color:<?= $link ?>;font-weight:bold;">Best Politicians Assembly</a></p>
         <?php if (!empty($d['tiktok'])): ?>
-        <p style="margin:0 0 16px;">TikTok : <a href="<?= h($d['tiktok']) ?>" style="color:<?= $link ?>;font-weight:bold;">@BestPoliticians</a></p>
+        <p style="margin:0 0 16px;">TikTok : <a href="<?= h($d['tiktok']) ?>" style="color:<?= $link ?>;font-weight:bold;">Best Politicians Assembly</a></p>
         <?php endif; ?>
         <p style="margin:0 0 16px;">Should you have any questions, feel free to reach us out at<br><a href="mailto:<?= h($d['contact_email']) ?>" style="color:<?= $link ?>;font-weight:bold;"><?= h($d['contact_email']) ?></a> We will be happy to assist you.</p>
         <p style="margin:0 0 16px;font-weight:bold;">We look forward to meeting you in <?= $location ?>!</p>
@@ -183,8 +183,8 @@ function buildApplicantEmail(array $d): string
 
       <!-- Footer -->
       <tr><td align="center" bgcolor="<?= $accent ?>" style="background:<?= $accent ?>;padding:20px;color:#ffffff;">
-        <p style="margin:0 0 8px;font-size:11px;font-weight:bold;">© <?= $year ?> <?= $brand ?>. All rights reserved.</p>
-        <p style="margin:0;font-size:11px;font-weight:bold;font-style:italic;">“Master Diplomacy, Leadership and Negotiations”</p>
+        <p style="margin:0 0 8px;font-size:11px;font-weight:bold;">&copy; <?= $year ?> <?= $brand ?>. All rights reserved.</p>
+        <p style="margin:0;font-size:11px;font-weight:bold;font-style:italic;">&ldquo;Master Diplomacy, Leadership and Negotiations&rdquo;</p>
       </td></tr>
 
     </table>
@@ -334,10 +334,10 @@ function buildApprovalEmail(array $d): string
       <tr><td align="center" style="padding:14px 20px 28px;font-size:13px;line-height:1.7;">
         <p style="margin:0 0 12px;">Full terms: <a href="<?= h($siteUrl) ?>/terms-and-conditions.html" style="color:<?= $link ?>;font-weight:bold;"><?= h($siteUrl) ?>/terms-and-conditions.html</a></p>
         <p style="margin:0 0 12px;">More Details : <a href="<?= h($d['site_url']) ?>" style="color:<?= $link ?>;font-weight:bold;"><?= h($d['site_url']) ?></a></p>
-        <p style="margin:0 0 12px;">Facebook : <a href="<?= h($d['facebook']) ?>" style="color:<?= $link ?>;font-weight:bold;">BestPoliticians</a></p>
-        <p style="margin:0 0 12px;">Instagram : <a href="<?= h($d['instagram']) ?>" style="color:<?= $link ?>;font-weight:bold;">@BestPoliticians</a></p>
+        <p style="margin:0 0 12px;">Facebook : <a href="<?= h($d['facebook']) ?>" style="color:<?= $link ?>;font-weight:bold;">Best Politicians Assembly</a></p>
+        <p style="margin:0 0 12px;">Instagram : <a href="<?= h($d['instagram']) ?>" style="color:<?= $link ?>;font-weight:bold;">Best Politicians Assembly</a></p>
         <?php if (!empty($d['tiktok'])): ?>
-        <p style="margin:0 0 16px;">TikTok : <a href="<?= h($d['tiktok']) ?>" style="color:<?= $link ?>;font-weight:bold;">@BestPoliticians</a></p>
+        <p style="margin:0 0 16px;">TikTok : <a href="<?= h($d['tiktok']) ?>" style="color:<?= $link ?>;font-weight:bold;">Best Politicians Assembly</a></p>
         <?php endif; ?>
         <p style="margin:0 0 14px;">Should you have any questions, feel free to reach us out at<br><a href="mailto:<?= h($d['contact_email']) ?>" style="color:<?= $link ?>;font-weight:bold;"><?= h($d['contact_email']) ?></a> We will be happy to assist you.</p>
         <p style="margin:0 0 14px;font-weight:bold;">We look forward to meeting you in <?= $location ?>!</p>
@@ -346,9 +346,9 @@ function buildApprovalEmail(array $d): string
 
       <!-- Footer -->
       <tr><td align="center" bgcolor="<?= $accent ?>" style="background:<?= $accent ?>;padding:20px;color:#ffffff;">
-        <p style="margin:0 0 8px;font-size:11px;font-weight:bold;">© <?= $year ?> <?= $brand ?>. All rights reserved.</p>
+        <p style="margin:0 0 8px;font-size:11px;font-weight:bold;">&copy; <?= $year ?> <?= $brand ?>. All rights reserved.</p>
         <table role="presentation" width="120" cellpadding="0" cellspacing="0" style="margin:0 auto 8px;"><tr><td height="1" style="height:1px;line-height:1px;font-size:1px;background:#ffffff;">&nbsp;</td></tr></table>
-        <p style="margin:0;font-size:11px;font-weight:bold;font-style:italic;">“Master Diplomacy, Leadership and Negotiations”</p>
+        <p style="margin:0;font-size:11px;font-weight:bold;font-style:italic;">&ldquo;Master Diplomacy, Leadership and Negotiations&rdquo;</p>
       </td></tr>
 
     </table>

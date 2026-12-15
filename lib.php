@@ -52,7 +52,7 @@ function makeMailer(array $env): PHPMailer
     $m->CharSet    = 'UTF-8';
     $m->isHTML(true);
     // Sender name people see in their inbox. Override with MAIL_FROM_NAME in .env.
-    $m->setFrom($env['SMTP_USER'], $env['MAIL_FROM_NAME'] ?? 'Best Politician Assembly');
+    $m->setFrom($env['SMTP_USER'], $env['MAIL_FROM_NAME'] ?? 'Best Politicians Assembly');
     return $m;
 }
 
@@ -84,7 +84,7 @@ function emailData(array $env, string $name, string $country, string $location, 
     $site = rtrim($env['SITE_URL'], '/');
     return [
         'itinerary_url' => $itineraryToken ? $site . '/itinerary.php?t=' . rawurlencode($itineraryToken) : '',
-        'brand'         => $env['BRAND_NAME'] ?? 'Best Politician Assembly',
+        'brand'         => $env['BRAND_NAME'] ?? 'Best Politicians Assembly',
         'name'          => $name,
         'country'       => $country,
         'location'      => $location,
@@ -97,6 +97,8 @@ function emailData(array $env, string $name, string $country, string $location, 
         'contact_email' => $env['CONTACT_EMAIL'] ?? $env['SMTP_USER'],
         // Social links: set FACEBOOK_URL, INSTAGRAM_URL, TIKTOK_URL in .env to change them
         // without touching code. The values below are only used when .env has no entry.
+        // TODO(client): confirm the real Facebook, Instagram and TikTok URLs (Decision 6),
+        // then put them in .env and make the website footers use the same ones.
         'facebook'      => $env['FACEBOOK_URL'] ?? 'https://www.facebook.com/bestpoliticianassembly.search',
         'instagram'     => $env['INSTAGRAM_URL'] ?? 'https://www.instagram.com/bestpolitician666?cplk=NnhhaXl2bDhzMzVi',
         'tiktok'        => $env['TIKTOK_URL'] ?? 'https://www.tiktok.com/@user8540388832663',

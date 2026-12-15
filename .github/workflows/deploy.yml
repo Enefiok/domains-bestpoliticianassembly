@@ -1,4 +1,4 @@
-﻿name: Deploy to Hostinger
+name: Deploy to Hostinger
 
 on:
   push:
@@ -22,3 +22,15 @@ jobs:
           server-dir: ./
           port: 21
           timeout: 10000
+          # Setting exclude replaces the action's defaults, so the git and node_modules
+          # patterns are repeated here. New tables are created by hand in phpMyAdmin:
+          # the deploy never runs SQL.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            sql/**
+            **/*.md
+            mail-test.php
+            bpa-site-edits.js
+            bp-*.txt
