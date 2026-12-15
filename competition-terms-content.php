@@ -75,7 +75,7 @@ return [
             'clauses' => [
                 ['7.1', 'Selection will be based on application quality, number of valid endorsements, and pitch performance.'],
                 ['7.2', 'The decision of the Selection Committee is final.'],
-                ['7.3', 'Visa support and other support will be offered in the premium package.'],
+                ['7.3', 'Visa support will be offered to successful applicants as per the package selected.'],
             ],
         ],
         [
