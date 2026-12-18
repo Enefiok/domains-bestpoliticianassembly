@@ -16,6 +16,11 @@ header('Cache-Control: no-store');
 $txRef  = (isset($_GET['tx_ref']) && is_string($_GET['tx_ref'])) ? $_GET['tx_ref'] : '';
 $status = (isset($_GET['status']) && is_string($_GET['status'])) ? $_GET['status'] : '';
 
+if (strpos($txRef, 'CITY-') === 0) {
+    header('Location: city-callback.php?' . http_build_query(['tx_ref' => $txRef, 'status' => $status]));
+    exit;
+}
+
 if (!compValidTxRef($txRef)) {
     compFail('Unknown payment reference.', 'index.html', 400, 'Go to the home page');
 }
