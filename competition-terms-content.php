@@ -15,7 +15,7 @@ if (!defined('APP_MAIL')) {
 return [
     // Double quotes here so \u{2014} (em dash) and \u{2013} (en dash) are written as escapes:
     // no special characters in this file, so it cannot be corrupted by an editor or PowerShell.
-    'heading' => "TERMS AND CONDITIONS \u{2014} BEST POLITICIANS ASSEMBLY PITCH COMPETITION BANGKOK, April 2-4, 2027",
+    'heading' => "TERMS AND CONDITIONS \u{2014} BEST POLITICIANS ASSEMBLY PITCH COMPETITION BANGKOK, March 26-28, 2027",
     'intro'   => 'By submitting an application, the applicant agrees to the following terms:',
 
     'sections' => [
