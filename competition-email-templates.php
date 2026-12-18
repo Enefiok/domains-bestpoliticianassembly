@@ -240,7 +240,7 @@ function buildVoterReceiptEmail(array $d, array $vote, array $app): array
         'Voting Reference'    => $vote['vote_ref'],
     ]);
     $b .= compEmailP('Each person is permitted one vote per candidate. Your vote will be included in the final count.');
-    $b .= compEmailP('Results will be announced on 7th February, 2027 on our official platforms.');
+    $b .= compEmailP('Results will be announced on 10th March, 2027 on our official platforms.');
     $b .= compEmailP('Thank you for supporting young leaders.');
     $b .= compEmailP('Yours sincerely,');
     $b .= '<p style="margin:0;">' . $chair . '<br>Chairperson<br>Entrepreneurship Board<br>Best Politicians Assembly<br>'

@@ -56,7 +56,7 @@ return [
         [
             'title'   => '5. Voting Deadline',
             'clauses' => [
-                ['5.1', 'Voting closes on 7 February 2027 at 11:59 PM Washington Time (ET).'],
+                ['5.1', 'Voting closes on 10 March 2027 at 11:59 PM Washington Time (ET).'],
                 ['5.2', 'Endorsements / votes received after this deadline will not be counted.'],
                 ['5.3', 'Each endorser / voter may vote once per candidate, unless otherwise stated on the voting platform.'],
             ],
