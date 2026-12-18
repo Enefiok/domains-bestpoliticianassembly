@@ -299,6 +299,7 @@ function flwCreatePayment(array $env, string $txRef, float $amount, string $emai
         'amount'          => $amount,
         'currency'        => 'USD',
         'redirect_url'    => $site . '/flw-callback.php',
+        'payment_options' => 'card', // the terms say card only
         'customer'        => ['email' => $email, 'name' => $name],
         'customizations'  => ['title' => $title, 'logo' => $site . '/assets/images/logo2.jpeg'],
         'meta'            => $meta,
@@ -512,4 +513,4 @@ function compProcessPayment(PDO $pdo, array $env, string $txRef): string
         return 'unverified';
     }
     return compFinalizeVote($pdo, $env, $txRef, $flw) === 'already' ? 'already' : 'finalized';
-}
+}
