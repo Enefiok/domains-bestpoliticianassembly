@@ -132,7 +132,7 @@ function buildSupervisorEmail(array $d, array $app): array
 
     $b  = compEmailP(h("Dear Sir/ ma'am"));
     $b .= compEmailP('I hope you are well.');
-    $b .= compEmailP('My name is ' . $chair . ', and I am the Chairperson of the Scholarship of Best Politicians Assembly. We are organizing the International Leadership Training &amp; Summit in Bangkok, Thailand, March 26-28, 2027, for students and young leaders, entrepreneurs and aspiring politicians');
+    $b .= compEmailP('My name is ' . $chair . ', and I am the Chairperson of the Entrepreneurship Board of Best Politicians Assembly. We are organizing the International Leadership Training &amp; Summit in Bangkok, Thailand, March 26-28, 2027, for students and young leaders, entrepreneurs and aspiring politicians');
     $b .= compEmailP('One of your students / mentees has applied to participate:');
     $b .= compEmailP('<strong>Applicant Details:</strong>', 'margin-bottom:6px;');
     $b .= compEmailDetails([
@@ -158,7 +158,7 @@ function buildSupervisorEmail(array $d, array $app): array
     $b .= compEmailP('We would be grateful if you could respond as soon as possible to allow us to finalize the delegate list.');
     $b .= compEmailP('Thank you for your time and support in developing young leaders.');
     $b .= compEmailP('Warm regards,');
-    $b .= '<p style="margin:0;">' . $chair . '<br>Chairperson, Scholarship Board<br>Best Politicians Assembly<br>'
+    $b .= '<p style="margin:0;">' . $chair . '<br>Chairperson, Entrepreneurship Board<br>Best Politicians Assembly<br>'
         . 'Website: <a href="' . $site . '" style="color:' . BP_NAVY . ';">' . $site . '</a><br>'
         . 'Bangkok Summit: March 26-28, 2027 | ' . h($d['venue']) . '</p>';
 
@@ -206,7 +206,7 @@ function buildApplicantConfirmEmail(array $d, array $app): array
     // The page shows "not open yet" until the supervisor has confirmed.
     $b .= compEmailP('Your personal voting link: <a href="' . h($voteUrl) . '" style="color:' . BP_NAVY . ';font-weight:bold;">' . h($voteUrl) . '</a>', 'word-break:break-all;');
     $b .= compEmailP('Yours sincerely,');
-    $b .= '<p style="margin:0;">' . $chair . '<br>Chairperson<br>Scholarship Board<br>Best Politicians Assembly Team<br>'
+    $b .= '<p style="margin:0;">' . $chair . '<br>Chairperson<br>Entrepreneurship Board<br>Best Politicians Assembly Team<br>'
         . '<a href="' . $site . '" style="color:' . BP_NAVY . ';">' . $site . '</a></p>';
     $b .= compTermsHtml();
 
@@ -243,7 +243,7 @@ function buildVoterReceiptEmail(array $d, array $vote, array $app): array
     $b .= compEmailP('Results will be announced on 7th February, 2027 on our official platforms.');
     $b .= compEmailP('Thank you for supporting young leaders.');
     $b .= compEmailP('Yours sincerely,');
-    $b .= '<p style="margin:0;">' . $chair . '<br>Chairperson<br>Scholarship Board<br>Best Politicians Assembly<br>'
+    $b .= '<p style="margin:0;">' . $chair . '<br>Chairperson<br>Entrepreneurship Board<br>Best Politicians Assembly<br>'
         . '<a href="' . $site . '" style="color:' . BP_NAVY . ';">' . $site . '</a></p>';
 
     return [
@@ -268,7 +268,7 @@ function buildVoteConfirmEmail(array $d, array $vote, array $app, string $confir
     $b .= compEmailP('Link: <a href="' . h($confirmUrl) . '" style="color:' . BP_NAVY . ';">' . h($confirmUrl) . '</a>', 'font-size:12px;word-break:break-all;');
     $b .= compEmailP('Your vote is counted only after you confirm. If you did not ask to vote, ignore this email.');
     $b .= compEmailP('Yours sincerely,');
-    $b .= '<p style="margin:0;">' . $chair . '<br>Chairperson<br>Scholarship Board<br>Best Politicians Assembly<br>'
+    $b .= '<p style="margin:0;">' . $chair . '<br>Chairperson<br>Entrepreneurship Board<br>Best Politicians Assembly<br>'
         . '<a href="' . $site . '" style="color:' . BP_NAVY . ';">' . $site . '</a></p>';
 
     return [
