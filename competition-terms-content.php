@@ -30,9 +30,10 @@ return [
         [
             'title'   => '2. Application Fee',
             'clauses' => [
-                ['2.1', 'The application fee is $15.'],
+                ['2.1', 'The application fee is $30.'],
                 ['2.2', 'The fee is non-refundable, except where the event is cancelled by the Organisation and refund is issued only through bank transfer 44days after event is cancelled'],
                 ['2.3', 'Payment must be made through the official website only.'],
+                ['2.4', 'Applicants who apply under Disability Access are not charged the application fee. Disability Access is limited to 10 slots, and proof is requested privately for verification.'],
             ],
         ],
         [
@@ -45,13 +46,11 @@ return [
             ],
         ],
         [
-            'title'   => '4. Payment for Endorsement / Vote',
+            'title'   => '4. Cost of Endorsement / Vote',
             'clauses' => [
-                ['4.1', 'Each endorsement / vote costs $2.'],
-                ['4.2', 'Payment must be made by credit / debit card through the official website only.'],
-                ['4.3', 'Payments must NOT be made by bank transfer, cash, or mobile money to any representative, agent, volunteer, or staff member of the Organisation.'],
-                ['4.4', 'The Organisation will not be responsible for any payment made outside the official website.'],
-                ['4.5', 'All endorsement / vote payments are non-refundable.'],
+                ['4.1', 'Endorsements / votes are FREE.'],
+                ['4.2', 'No representative, agent, volunteer, or staff member of the Organisation is authorised to ask for payment for an endorsement / vote.'],
+                ['4.3', 'Each endorsement / vote must be confirmed through the email address of the voter.'],
             ],
         ],
         [
@@ -66,7 +65,7 @@ return [
             'title'   => '6. Verification',
             'clauses' => [
                 ['6.1', 'The Organisation reserves the right to verify any endorsement.'],
-                ['6.2', 'Endorsements from fake accounts, bots, or duplicate payments will be removed.'],
+                ['6.2', 'Endorsements from fake accounts, bots, or duplicate votes will be removed.'],
                 ['6.3', 'Any attempt to manipulate votes will result in immediate disqualification without refund.'],
             ],
         ],
@@ -89,10 +88,11 @@ return [
             'title'   => '9. Privacy',
             'clauses' => [
                 ['9.1', 'Personal information provided will be used solely for application, verification, and event purposes.'],
+                ['9.2', 'Information about disability is optional, is used only to verify Disability Access, and is not shared outside the Organisation.'],
             ],
         ],
     ],
 
     'closing' => 'By proceeding with registration, the applicant confirms that they have read, understood, and agreed to these Terms and Conditions.',
     'signoff' => ['Best Politicians Assembly', 'https://www.bestpoliticianassembly.org'],
-];
+];

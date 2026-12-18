@@ -4,6 +4,7 @@ declare(strict_types=1);
 define('APP_MAIL', true);
 
 require __DIR__ . '/competition-lib.php';
+require __DIR__ . '/competition-layout.php';
 
 header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: no-store');
@@ -82,6 +83,7 @@ try {
         compFail('This candidate has reached the maximum number of votes.', $backUrl);
     }
 
+    // One vote per email per candidate (the database also enforces this)
     $st = $pdo->prepare('SELECT id, status FROM competition_votes WHERE application_id = ? AND voter_email = ? FOR UPDATE');
     $st->execute([(int)$app['id'], $email]);
     $existing = $st->fetch();
@@ -92,13 +94,14 @@ try {
     }
 
     if ($existing) {
+        // Not confirmed yet: send a fresh confirmation link (the old one stops working)
         $voteId = (int)$existing['id'];
         $txRef  = compTxRef('VOTE', $voteId);
-        $up = $pdo->prepare('UPDATE competition_votes SET voter_name = ?, tx_ref = ?, amount = ? WHERE id = ?');
-        $up->execute([$name, $txRef, $cfg['vote_price'], $voteId]);
+        $up = $pdo->prepare('UPDATE competition_votes SET voter_name = ?, tx_ref = ?, amount = 0 WHERE id = ?');
+        $up->execute([$name, $txRef, $voteId]);
     } else {
-        $ins = $pdo->prepare('INSERT INTO competition_votes (application_id, voter_name, voter_email, tx_ref, amount) VALUES (?, ?, ?, ?, ?)');
-        $ins->execute([(int)$app['id'], $name, $email, 'TMP-' . bin2hex(random_bytes(8)), $cfg['vote_price']]);
+        $ins = $pdo->prepare('INSERT INTO competition_votes (application_id, voter_name, voter_email, tx_ref, amount) VALUES (?, ?, ?, ?, 0)');
+        $ins->execute([(int)$app['id'], $name, $email, 'TMP-' . bin2hex(random_bytes(8))]);
         $voteId = (int)$pdo->lastInsertId();
         $txRef  = compTxRef('VOTE', $voteId);
         $fix = $pdo->prepare('UPDATE competition_votes SET tx_ref = ? WHERE id = ?');
@@ -113,12 +116,19 @@ try {
     compFail('We could not save your vote right now. Please try again in a few minutes.', $backUrl, 500);
 }
 
+// Email the confirmation link. The vote counts only when the voter clicks it.
 try {
-    $link = flwCreatePayment($env, $txRef, $cfg['vote_price'], $email, $name, 'Pitch Competition vote', ['type' => 'vote', 'candidate' => $code]);
+    $vote = ['voter_name' => $name, 'voter_email' => $email];
+    compSendMail($env, $email, $name, buildVoteConfirmEmail(compEmailData($env), $vote, $app, compVoteConfirmUrl($env, $txRef)));
 } catch (Throwable $e) {
-    error_log('vote-submit.php (payment): ' . $e->getMessage());
-    compFail('We could not start the payment right now. You have not been charged. Please try again.', $backUrl, 502);
+    error_log('vote-submit.php (email): ' . $e->getMessage());
+    compFail('We could not send your confirmation email. Please check the address and try again.', $backUrl, 502);
 }
 
-header('Location: ' . $link);
+compPageStart('Check your email');
+compCardStart();
+echo '<h1 class="text-2xl font-black text-gray-900">Check your email</h1>'
+   . '<p class="mt-4 text-sm text-gray-700">We sent a confirmation link to <strong>' . h($email) . '</strong>. Your free vote counts once you click it. If you do not see it, check your spam folder.</p>';
+compCardEnd();
+compPageEnd();
 exit;

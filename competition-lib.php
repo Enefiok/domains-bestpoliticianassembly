@@ -23,8 +23,9 @@ const COMP_COUNTRIES = ['United Kingdom', 'Afghanistan', 'Albania', 'Algeria', '
 function compCfg(array $env): array
 {
     return [
-        'fee'        => (float)($env['COMPETITION_FEE'] ?? 15),
-        'vote_price' => (float)($env['VOTE_PRICE'] ?? 2),
+        'fee'        => (float)($env['COMPETITION_FEE'] ?? 30),
+        'vote_price' => 0.0, // votes are free
+        'disability_slots' => (int)($env['DISABILITY_SLOTS'] ?? 10),
         'min_votes'  => (int)($env['MIN_VOTES'] ?? 88),
         'max_votes'  => (int)($env['MAX_VOTES'] ?? 200),
         'deadline'   => (string)($env['VOTING_DEADLINE'] ?? '2027-02-07T23:59:59-05:00'),
@@ -169,6 +170,91 @@ function compCountedVotes(PDO $pdo, int $applicationId): int
     $st = $pdo->prepare("SELECT COUNT(*) FROM competition_votes WHERE application_id = ? AND status = 'counted'");
     $st->execute([$applicationId]);
     return (int)$st->fetchColumn();
+}
+
+/* =====================================================================
+   Free votes: signed confirmation link (no extra database column needed)
+   ===================================================================== */
+function compVoteSig(array $env, string $txRef): string
+{
+    return substr(hash_hmac('sha256', 'vote-confirm|' . $txRef, (string)($env['FLW_SECRET_KEY'] ?? '')), 0, 32);
+}
+
+function compVoteConfirmUrl(array $env, string $txRef): string
+{
+    $site = rtrim((string)$env['SITE_URL'], '/');
+    return $site . '/vote-confirm.php?r=' . rawurlencode($txRef) . '&s=' . compVoteSig($env, $txRef);
+}
+
+/* =====================================================================
+   Uploads (stored OUTSIDE the public web folder, random names, type checked)
+   ===================================================================== */
+const COMP_VIDEO_MAX  = 50 * 1024 * 1024;
+const COMP_PHOTO_MAX  = 5 * 1024 * 1024;
+const COMP_PHOTO_COUNT = 5;
+const COMP_DOC_MAX    = 5 * 1024 * 1024;
+
+function compUploadDir(array $env): string
+{
+    $dir = !empty($env['UPLOAD_DIR']) ? (string)$env['UPLOAD_DIR'] : dirname(envPath()) . '/competition-uploads';
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0750, true);
+    }
+    if (is_dir($dir) && !is_file($dir . '/.htaccess')) {
+        @file_put_contents($dir . '/.htaccess', "Require all denied\nDeny from all\n");
+    }
+    return rtrim($dir, '/\\');
+}
+
+// Checks ONE uploaded file. Returns ['tmp' =>, 'ext' =>] or throws RuntimeException with a user message.
+function compCheckUpload(array $f, int $maxBytes, array $mimeToExt, string $label): array
+{
+    $err = (int)($f['error'] ?? UPLOAD_ERR_NO_FILE);
+    if ($err === UPLOAD_ERR_INI_SIZE || $err === UPLOAD_ERR_FORM_SIZE) {
+        throw new RuntimeException("$label is too large.");
+    }
+    if ($err !== UPLOAD_ERR_OK) {
+        throw new RuntimeException("$label could not be uploaded. Please try again.");
+    }
+    if (!is_uploaded_file((string)$f['tmp_name'])) {
+        throw new RuntimeException("$label could not be uploaded.");
+    }
+    if ((int)$f['size'] > $maxBytes) {
+        throw new RuntimeException("$label is larger than " . (int)($maxBytes / 1048576) . 'MB.');
+    }
+    $fi   = new finfo(FILEINFO_MIME_TYPE);
+    $mime = (string)$fi->file((string)$f['tmp_name']);
+    if (!isset($mimeToExt[$mime])) {
+        throw new RuntimeException("$label is not an allowed file type.");
+    }
+    return ['tmp' => (string)$f['tmp_name'], 'ext' => $mimeToExt[$mime]];
+}
+
+// Moves a checked file into the upload folder under a random name. Returns the stored file name.
+function compStoreUpload(array $env, array $checked): string
+{
+    $name = bin2hex(random_bytes(16)) . '.' . $checked['ext'];
+    if (!move_uploaded_file($checked['tmp'], compUploadDir($env) . '/' . $name)) {
+        throw new RuntimeException('A file could not be saved. Please try again.');
+    }
+    return $name;
+}
+
+// Turns the PHP $_FILES shape for name="Photos[]" into a list of single-file arrays
+function compFilesList(string $key): array
+{
+    $out = [];
+    $f = $_FILES[$key] ?? null;
+    if (!is_array($f) || !is_array($f['name'] ?? null)) {
+        return $out;
+    }
+    foreach ($f['name'] as $i => $n) {
+        if (($f['error'][$i] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+            continue;
+        }
+        $out[] = ['name' => $n, 'type' => $f['type'][$i], 'tmp_name' => $f['tmp_name'][$i], 'error' => $f['error'][$i], 'size' => $f['size'][$i]];
+    }
+    return $out;
 }
 
 /* =====================================================================
@@ -427,4 +513,4 @@ function compProcessPayment(PDO $pdo, array $env, string $txRef): string
         return 'unverified';
     }
     return compFinalizeVote($pdo, $env, $txRef, $flw) === 'already' ? 'already' : 'finalized';
-}
+}

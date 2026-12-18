@@ -13,7 +13,7 @@ if (!defined('APP_MAIL')) {
 
 /* ---------- small helpers ---------- */
 
-// 15 -> "$15", 2 -> "$2", 2.5 -> "$2.5"
+// 30 -> "$30", 0 -> "$0", 2.5 -> "$2.5"
 function compMoney(float $v): string
 {
     return '$' . rtrim(rtrim(number_format($v, 2, '.', ''), '0'), '.');
@@ -119,7 +119,7 @@ function compEmailShell(array $d, string $title, string $headline, string $bodyH
 }
 
 /* =====================================================================
-   1) Supervisor verification email (sent only after the $15 fee is verified)
+   1) Supervisor verification email (sent only after the application fee is verified, or straight away for Disability Access)
    $d   = compEmailData($env)
    $app = a competition_applications row
    ===================================================================== */
@@ -188,7 +188,7 @@ function buildApplicantConfirmEmail(array $d, array $app): array
     $b .= compEmailDetails([
         'Full Name'         => $full,
         'Application ID'    => $app['app_code'],
-        'Amount Paid'       => compMoney((float)$d['fee']),
+        'Amount Paid'       => compMoney((float)($app['fee_amount'] ?? $d['fee'])),
         'Payment Reference' => $app['fee_tx_ref'],
         'Date'              => date('j F Y'),
     ]);
@@ -249,6 +249,31 @@ function buildVoterReceiptEmail(array $d, array $vote, array $app): array
     return [
         'subject' => "Your Vote Has Been Recorded \u{2014} Best Politicians Assembly",
         'html'    => compEmailShell($d, 'Your Vote Has Been Recorded', 'Your Vote Has Been Recorded', $b),
+        'alt'     => compAltText($b),
+    ];
+}
+/* =====================================================================
+   4) Vote confirmation email (votes are free: the voter confirms by email)
+   $vote = competition_votes row, $app = candidate row, $confirmUrl = signed link
+   ===================================================================== */
+function buildVoteConfirmEmail(array $d, array $vote, array $app, string $confirmUrl): array
+{
+    $candidate = trim($app['first_name'] . ' ' . $app['last_name']);
+    $chair     = h($d['chair']);
+    $site      = h($d['site_url']);
+
+    $b  = compEmailP('Dear ' . h($vote['voter_name']) . ',');
+    $b .= compEmailP('Please confirm your free vote for <strong>' . h($candidate) . '</strong> (' . h($app['app_code']) . ') in the Best Politicians Assembly Pitch Competition.');
+    $b .= '<div style="margin:0 0 14px;text-align:center;">' . bpButtonHtml($confirmUrl, 'CONFIRM MY VOTE', BP_NAVY) . '</div>';
+    $b .= compEmailP('Link: <a href="' . h($confirmUrl) . '" style="color:' . BP_NAVY . ';">' . h($confirmUrl) . '</a>', 'font-size:12px;word-break:break-all;');
+    $b .= compEmailP('Your vote is counted only after you confirm. If you did not ask to vote, ignore this email.');
+    $b .= compEmailP('Yours sincerely,');
+    $b .= '<p style="margin:0;">' . $chair . '<br>Chairperson<br>Scholarship Board<br>Best Politicians Assembly<br>'
+        . '<a href="' . $site . '" style="color:' . BP_NAVY . ';">' . $site . '</a></p>';
+
+    return [
+        'subject' => 'Please confirm your vote - Best Politicians Assembly',
+        'html'    => compEmailShell($d, 'Confirm your vote', 'Confirm your vote', $b),
         'alt'     => compAltText($b),
     ];
 }

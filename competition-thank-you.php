@@ -35,7 +35,7 @@ compCardStart();
 
 <?php elseif (!$paid): ?>
     <h1 class="text-2xl font-black text-gray-900">We are confirming your payment</h1>
-    <p class="mt-4 text-sm text-gray-700">We have not received confirmation of your $15 application fee yet. This can take a few minutes. When it is confirmed you will receive an email with your Application ID.</p>
+    <p class="mt-4 text-sm text-gray-700">We have not received confirmation of your $30 application fee yet. This can take a few minutes. When it is confirmed you will receive an email with your Application ID.</p>
     <p class="mt-3 text-sm text-gray-700">If you were not charged, you can <a href="competition.html" class="font-bold text-[#1a3a6b] underline">submit the application again</a>.</p>
     <p class="mt-6"><a href="" class="rounded bg-[#1a3a6b] px-6 py-3 text-sm font-bold text-white hover:bg-[#0d2647]">Check again</a></p>
 
@@ -47,7 +47,7 @@ compCardStart();
     <ol class="mt-3 list-decimal pl-6 space-y-2 text-sm text-gray-700">
         <li>We email your supervisor / mentor to verify your identity. This may take 1-2 working days. Please follow up with them.</li>
         <li>Once they confirm, your personal voting page goes live.</li>
-        <li>Share your voting link. Each endorsement costs $2 and is paid by card on the official website only.</li>
+        <li>Share your voting link. Endorsements are free: supporters confirm their vote by email.</li>
     </ol>
 
     <h2 class="mt-8 text-base font-bold uppercase text-gray-900 border-l-4 border-[#1a3a6b] pl-3">Your personal voting link</h2>

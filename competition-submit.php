@@ -18,6 +18,11 @@ if (!compSameOrigin()) {
     compFail('Your request could not be verified. Please reload the page and try again.');
 }
 
+// A POST bigger than the server's post_max_size arrives EMPTY. Say so clearly.
+if (empty($_POST) && (int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
+    compFail('Your files are too large for the server. Please use a video of 50MB or less and up to 5 photos of 5MB each, then try again.');
+}
+
 // Honeypot: real people never fill this hidden field, bots do
 if (compField('website') !== '') {
     header('Location: competition.html');
@@ -56,6 +61,16 @@ $supEmail   = strtolower(compField('Supervisor_Email', 190));
 $pitch      = compField('Pitch', 1500, true);
 $termsOk    = compField('Terms', 5) === '1';
 
+$bizCat     = compField('Business_Category', 80);
+$bizCatOther = compField('Business_Category_Other', 80);
+$bizStage   = compField('Business_Stage', 40);
+$fbUrl      = compField('Facebook_URL', 300);
+$igUrl      = compField('Instagram_URL', 300);
+$ttUrl      = compField('TikTok_URL', 300);
+$disAnswer  = compField('Disability', 20);
+$disType    = compField('Disability_Type', 60);
+$disOther   = compField('Disability_Other', 80);
+
 if ($first === '' || $last === '') {
     compFail('Please go back and enter your first and last name.');
 }
@@ -72,7 +87,7 @@ if (!in_array($country, COMP_COUNTRIES, true)) {
     compFail('Please go back and choose your country.');
 }
 
-// Age 16 or older, checked on the server
+// Age 16 to 50, checked on the server
 $dob = DateTimeImmutable::createFromFormat('!Y-m-d', $dobRaw);
 if (!$dob || $dob->format('Y-m-d') !== $dobRaw) {
     compFail('Please go back and enter a valid date of birth.');
@@ -102,23 +117,154 @@ if (!$termsOk) {
     compFail('You must accept the Terms and Conditions to apply.');
 }
 
+const COMP_BUSINESS_CATEGORIES = ['Agriculture', 'Self employed', 'Food and Beverages', 'Technology', 'Fashion and Beauty', 'Health and Wellness', 'Education and Training', 'Retail', 'Manufacturing and production', 'Real Estate and construction', 'Creative and media', 'Other'];
+const COMP_BUSINESS_STAGES = ['Idea only (No sales yet)', 'Just started (Less than 6 months)', 'Growing (6 months-2 years, making sales)', 'Established (2+ years)'];
+const COMP_DISABILITY_TYPES = ['Visual impairments', 'Hearing impairments', 'Physical/mobility impairments', 'Speech impairment', 'Albinism', 'Other'];
+
+if (!in_array($bizCat, COMP_BUSINESS_CATEGORIES, true)) {
+    compFail('Please go back and choose your business category.');
+}
+if ($bizCat === 'Other') {
+    if ($bizCatOther === '') {
+        compFail('Please go back and type your business category.');
+    }
+    $bizCat = 'Other: ' . $bizCatOther;
+}
+if (!in_array($bizStage, COMP_BUSINESS_STAGES, true)) {
+    compFail('Please go back and choose the stage of your business.');
+}
+
+// Social media links are optional. Each must be a link on its own site.
+function compSocialUrl(string $v, array $hosts, string $label): ?string
+{
+    if ($v === '') {
+        return null;
+    }
+    if (!preg_match('#^https?://#i', $v)) {
+        $v = 'https://' . $v;
+    }
+    $host = strtolower((string)parse_url($v, PHP_URL_HOST));
+    $ok = false;
+    foreach ($hosts as $h) {
+        if ($host === $h || substr($host, -strlen('.' . $h)) === '.' . $h) {
+            $ok = true;
+        }
+    }
+    if (!filter_var($v, FILTER_VALIDATE_URL) || !$ok) {
+        compFail("Please go back and check your $label link.");
+    }
+    return $v;
+}
+$fbUrl = compSocialUrl($fbUrl, ['facebook.com', 'fb.com', 'fb.me'], 'Facebook');
+$igUrl = compSocialUrl($igUrl, ['instagram.com'], 'Instagram');
+$ttUrl = compSocialUrl($ttUrl, ['tiktok.com'], 'TikTok');
+
+// Disability access (free application)
+if (!in_array($disAnswer, ['Yes', 'No', 'Prefer not to say'], true)) {
+    compFail('Please go back and answer the disability question.');
+}
+$isDisability = ($disAnswer === 'Yes');
+$disabilityType = null;
+if ($isDisability) {
+    if (!in_array($disType, COMP_DISABILITY_TYPES, true)) {
+        compFail('Please go back and choose the type of disability.');
+    }
+    if ($disType === 'Other') {
+        if ($disOther === '') {
+            compFail('Please go back and describe the type of disability.');
+        }
+        $disabilityType = 'Other: ' . $disOther;
+    } else {
+        $disabilityType = $disType;
+    }
+}
+
+/* ---------- check the uploaded files (nothing is saved until they all pass) ---------- */
+
+$videoChk = $regChk = null;
+$photoChk = [];
+try {
+    if (empty($_FILES['Video']) || (int)($_FILES['Video']['error'] ?? 4) === UPLOAD_ERR_NO_FILE) {
+        throw new RuntimeException('Please go back and upload your video.');
+    }
+    $videoChk = compCheckUpload($_FILES['Video'], COMP_VIDEO_MAX,
+        ['video/mp4' => 'mp4', 'video/quicktime' => 'mov', 'video/webm' => 'webm'], 'Your video (MP4, MOV or WebM)');
+
+    $photos = compFilesList('Photos');
+    if (count($photos) < 1) {
+        throw new RuntimeException('Please go back and upload at least one picture of your work and business.');
+    }
+    if (count($photos) > COMP_PHOTO_COUNT) {
+        throw new RuntimeException('Please upload at most ' . COMP_PHOTO_COUNT . ' pictures.');
+    }
+    foreach ($photos as $i => $p) {
+        $photoChk[] = compCheckUpload($p, COMP_PHOTO_MAX,
+            ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'], 'Picture ' . ($i + 1) . ' (JPG, PNG or WebP)');
+    }
+
+    if (!empty($_FILES['Reg_Doc']) && (int)($_FILES['Reg_Doc']['error'] ?? 4) !== UPLOAD_ERR_NO_FILE) {
+        $regChk = compCheckUpload($_FILES['Reg_Doc'], COMP_DOC_MAX,
+            ['application/pdf' => 'pdf', 'image/jpeg' => 'jpg', 'image/png' => 'png'], 'Your registration document (PDF, JPG or PNG)');
+    }
+} catch (RuntimeException $e) {
+    compFail($e->getMessage());
+}
+
 /* ---------- save the application (status = pending_payment) ---------- */
 
 $code  = '';
 $txRef = '';
+$fee   = $isDisability ? 0.0 : (float)$cfg['fee'];
+$stored = [];   // files moved into the upload folder (removed again if the database save fails)
+$lockTaken = false;
 try {
     $pdo = getDb($env);
+
+    // Disability slots are counted on the server. A named lock stops two people taking the last slot together.
+    if ($isDisability) {
+        $lk = $pdo->query("SELECT GET_LOCK('bpa_disability_slots', 10)");
+        $lockTaken = ((int)$lk->fetchColumn() === 1);
+        if (!$lockTaken) {
+            throw new RuntimeException('busy');
+        }
+    }
+
     $pdo->beginTransaction();
 
     $st = $pdo->prepare('SELECT id, status, app_code FROM competition_applications WHERE email = ? FOR UPDATE');
     $st->execute([$email]);
     $existing = $st->fetch();
 
-    // Already paid: refuse. Not paid yet: reuse the same row with a fresh payment reference.
+    // Already submitted: refuse. Not paid yet: reuse the same row with a fresh payment reference.
     if ($existing && $existing['status'] !== 'pending_payment') {
         $pdo->rollBack();
         compFail('An application with this email address has already been submitted. If you need help, contact ' . $cfg['contact'] . '.');
     }
+
+    if ($isDisability) {
+        $st = $pdo->prepare('SELECT COUNT(*) FROM competition_applications WHERE disability_access = 1 AND email <> ?');
+        $st->execute([$email]);
+        if ((int)$st->fetchColumn() >= (int)$cfg['disability_slots']) {
+            $pdo->rollBack();
+            compFail('Sorry, all ' . (int)$cfg['disability_slots'] . ' Disability Access slots are taken. You can still apply with the normal application fee.');
+        }
+    }
+
+    // Save the files only now that every check has passed
+    $videoFile = compStoreUpload($env, $videoChk);
+    $stored[]  = $videoFile;
+    $photoFiles = [];
+    foreach ($photoChk as $c) {
+        $n = compStoreUpload($env, $c);
+        $stored[] = $n;
+        $photoFiles[] = $n;
+    }
+    $regFile = null;
+    if ($regChk !== null) {
+        $regFile  = compStoreUpload($env, $regChk);
+        $stored[] = $regFile;
+    }
+    $photosJson = json_encode($photoFiles);
 
     if ($existing) {
         $id    = (int)$existing['id'];
@@ -127,21 +273,30 @@ try {
         $up = $pdo->prepare(
             'UPDATE competition_applications SET first_name = ?, last_name = ?, phone = ?, country = ?, dob = ?,
                 institution = ?, course = ?, level_year = ?, supervisor_name = ?, supervisor_email = ?, pitch = ?,
+                business_category = ?, business_stage = ?, facebook_url = ?, instagram_url = ?, tiktok_url = ?,
+                video_file = ?, photo_files = ?, reg_doc_file = ?, disability_access = ?, disability_type = ?,
                 fee_tx_ref = ?, fee_amount = ?, terms_accepted_at = NOW()
              WHERE id = ?'
         );
         $up->execute([$first, $last, $phone, $country, $dobRaw, $institution, $course, $level, $supName, $supEmail,
-                      $pitch !== '' ? $pitch : null, $txRef, $cfg['fee'], $id]);
+                      $pitch !== '' ? $pitch : null,
+                      $bizCat, $bizStage, $fbUrl, $igUrl, $ttUrl, $videoFile, $photosJson, $regFile,
+                      $isDisability ? 1 : 0, $disabilityType,
+                      $txRef, $fee, $id]);
     } else {
         $ins = $pdo->prepare(
             'INSERT INTO competition_applications
                 (first_name, last_name, email, phone, country, dob, institution, course, level_year,
-                 supervisor_name, supervisor_email, pitch, supervisor_token, fee_tx_ref, fee_amount, terms_accepted_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())'
+                 supervisor_name, supervisor_email, pitch, supervisor_token, fee_tx_ref, fee_amount, terms_accepted_at,
+                 business_category, business_stage, facebook_url, instagram_url, tiktok_url,
+                 video_file, photo_files, reg_doc_file, disability_access, disability_type)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
         );
         // The real references need the new row id, so a temporary tx_ref is used for the insert
         $ins->execute([$first, $last, $email, $phone, $country, $dobRaw, $institution, $course, $level, $supName, $supEmail,
-                       $pitch !== '' ? $pitch : null, bin2hex(random_bytes(16)), 'TMP-' . bin2hex(random_bytes(8)), $cfg['fee']]);
+                       $pitch !== '' ? $pitch : null, bin2hex(random_bytes(16)), 'TMP-' . bin2hex(random_bytes(8)), $fee,
+                       $bizCat, $bizStage, $fbUrl, $igUrl, $ttUrl, $videoFile, $photosJson, $regFile,
+                       $isDisability ? 1 : 0, $disabilityType]);
         $id    = (int)$pdo->lastInsertId();
         $code  = compAppCode($id);
         $txRef = compTxRef('APP', $id);
@@ -150,9 +305,19 @@ try {
     }
 
     $pdo->commit();
+    if ($lockTaken) {
+        $pdo->query("SELECT RELEASE_LOCK('bpa_disability_slots')");
+        $lockTaken = false;
+    }
 } catch (Throwable $e) {
     if (isset($pdo) && $pdo->inTransaction()) {
         $pdo->rollBack();
+    }
+    if (isset($pdo) && $lockTaken) {
+        $pdo->query("SELECT RELEASE_LOCK('bpa_disability_slots')");
+    }
+    foreach ($stored as $f) {
+        @unlink(compUploadDir($env) . '/' . $f);
     }
     error_log('competition-submit.php (database): ' . $e->getMessage());
     // 23000 = duplicate key (two submissions with the same email at the same moment)
@@ -162,13 +327,26 @@ try {
     compFail('We could not save your application right now. Please try again in a few minutes.', 'competition.html', 500);
 }
 
-/* ---------- start the $15 payment and send the browser to the checkout ---------- */
+/* ---------- Disability Access: no payment. Mark it submitted and send the same emails. ---------- */
+
+if ($isDisability) {
+    try {
+        compFinalizeApplication($pdo, $env, $txRef, []);
+    } catch (Throwable $e) {
+        error_log('competition-submit.php (disability finalize): ' . $e->getMessage());
+        compFail('Your application was saved but we could not finish it. Please contact ' . $cfg['contact'] . '.', 'competition.html', 500);
+    }
+    header('Location: competition.html?submitted=disability');
+    exit;
+}
+
+/* ---------- start the payment and send the browser to the checkout ---------- */
 
 try {
     $link = flwCreatePayment(
         $env,
         $txRef,
-        $cfg['fee'],
+        $fee,
         $email,
         "$first $last",
         'Pitch Competition application fee',

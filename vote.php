@@ -65,7 +65,7 @@ compCardStart();
             <tr><th class="px-4 py-2 bg-slate-50">Course</th><td class="px-4 py-2"><?= h($app['course']) ?></td></tr>
         </tbody>
     </table>
-    <p class="mt-4 text-sm text-gray-700">Each vote costs <strong>$<?= h(number_format($cfg['vote_price'], 2)) ?></strong>, paid by card on this website only. Never pay anyone by transfer, cash or mobile money. One vote per person per candidate. Votes are non-refundable.</p>
+    <p class="mt-4 text-sm text-gray-700">Voting is <strong>FREE</strong>. After you submit, we email you a link to confirm your vote, and your vote counts only once you click it. One vote per person per candidate. Never pay anyone for a vote.</p>
 
     <form method="post" action="vote-submit.php" class="mt-6 space-y-4">
         <input type="hidden" name="c" value="<?= h($app['app_code']) ?>">
@@ -87,8 +87,8 @@ compCardStart();
             <input type="checkbox" name="Terms" value="1" required class="mt-1">
             <span>I have read the <a class="font-bold text-[#1a3a6b] underline" href="competition-terms.php" target="_blank" rel="noopener">Terms and Conditions</a>.</span>
         </label>
-        <button type="submit" class="rounded-lg bg-[#1a3a6b] px-6 py-3 text-sm font-bold text-white hover:bg-[#0d2647] cursor-pointer">Pay $<?= h(number_format($cfg['vote_price'], 2)) ?> and vote</button>
+        <button type="submit" class="rounded-lg bg-[#1a3a6b] px-6 py-3 text-sm font-bold text-white hover:bg-[#0d2647] cursor-pointer">Vote for free</button>
     </form>
 <?php
 compCardEnd();
-compPageEnd();
+compPageEnd();
