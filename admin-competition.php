@@ -76,11 +76,11 @@ $csrf = compCsrfToken();
 <meta name="robots" content="noindex,nofollow"><title>Competition admin</title>
 <style>body{font-family:Arial,sans-serif;margin:20px;font-size:13px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:6px;text-align:left}th{background:#1a3a6b;color:#fff}.low{background:#fff3cd}form{display:inline}</style></head>
 <body>
-<h2>Pitch Competition applications</h2>
+<h2>Pitch Competition applications</h2><p>Disability Access slots used: <?= (int)array_sum(array_column($rows, 'disability_access')) ?> of <?= (int)$cfg['disability_slots'] ?></p>
 <?php if ($notice): ?><p><strong><?= h($notice) ?></strong></p><?php endif; ?>
 <p><a href="?key=<?= h(rawurlencode($given)) ?>&amp;export=1">Download CSV</a> &nbsp; Minimum votes: <?= (int)$cfg['min_votes'] ?>, maximum counted: <?= (int)$cfg['max_votes'] ?></p>
 <div style="overflow-x:auto"><table>
-<tr><th>Code</th><th>Name</th><th>Institution</th><th>Supervisor</th><th>Status</th><th>Counted</th><th>Not counted</th><th>Actions</th></tr>
+<tr><th>Code</th><th>Name</th><th>Institution</th><th>Supervisor</th><th>Status</th><th>Counted</th><th>Not counted</th><th>Business</th><th>Disability</th><th>Files</th><th>Actions</th></tr>
 <?php foreach ($rows as $r): ?>
 <tr class="<?= ((int)$r['counted'] < $cfg['min_votes'] && $r['status'] === 'verified') ? 'low' : '' ?>">
   <td><?= h($r['app_code']) ?></td>
@@ -89,7 +89,7 @@ $csrf = compCsrfToken();
   <td><?= h($r['supervisor_response']) ?></td>
   <td><?= h($r['status']) ?></td>
   <td><?= (int)$r['counted'] ?></td>
-  <td><?= (int)$r['not_counted'] ?></td>
+  <td><?= (int)$r['not_counted'] ?></td><td><?= h(($r['business_category'] ?? '') . ' / ' . ($r['business_stage'] ?? '')) ?></td><td><?= !empty($r['disability_access']) ? 'YES' : '' ?></td><td><a href="admin-competition-view.php?key=<?= h(rawurlencode($given)) ?>&amp;c=<?= h(rawurlencode((string)$r['app_code'])) ?>" target="_blank">View</a></td>
   <td>
   <?php foreach (['verify' => 'Mark verified', 'reject' => 'Reject', 'disqualify' => 'Disqualify'] as $a => $label): ?>
     <form method="post" action="admin-competition.php?key=<?= h(rawurlencode($given)) ?>">
