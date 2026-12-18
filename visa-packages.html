@@ -241,7 +241,7 @@
                     <input id="b-time" name="time" type="time" required class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2">
                 </div>
             </div>
-            <p class="text-xs text-gray-500">Times are in Brussels time (Europe/Brussels). <span id="b-tz-label" class="hidden"></span></p>
+            <p class="text-xs text-gray-500">Times are in Washington, D.C. time (Eastern Time). <span id="b-tz-label" class="hidden"></span></p>
             <div>
                 <label class="block text-sm font-semibold text-gray-700" for="b-notes">Anything we should know? (optional)</label>
                 <textarea id="b-notes" name="notes" rows="3" maxlength="500" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2"></textarea>
@@ -350,7 +350,7 @@
     var msg = document.getElementById('book-msg');
     var btn = document.getElementById('book-submit');
     var tz = '';
-    tz = 'Europe/Brussels';
+    tz = 'America/New_York';
     document.getElementById('book-tz').value = tz;
     document.getElementById('b-tz-label').textContent = tz || 'your local time';
     var t = new Date(); t.setDate(t.getDate() + 1);
