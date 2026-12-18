@@ -119,7 +119,7 @@ if (!$termsOk) {
 
 const COMP_BUSINESS_CATEGORIES = ['Agriculture', 'Self employed', 'Food and Beverages', 'Technology', 'Fashion and Beauty', 'Health and Wellness', 'Education and Training', 'Retail', 'Manufacturing and production', 'Real Estate and construction', 'Creative and media', 'Other'];
 const COMP_BUSINESS_STAGES = ['Idea only (No sales yet)', 'Just started (Less than 6 months)', 'Growing (6 months-2 years, making sales)', 'Established (2+ years)'];
-const COMP_DISABILITY_TYPES = ['Visual impairments', 'Hearing impairments', 'Physical/mobility impairments', 'Speech impairment', 'Albinism', 'Other'];
+const COMP_DISABILITY_TYPES = ['Physical/mobility impairments', 'Albinism'];
 
 if (!in_array($bizCat, COMP_BUSINESS_CATEGORIES, true)) {
     compFail('Please go back and choose your business category.');

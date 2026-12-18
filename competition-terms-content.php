@@ -23,7 +23,7 @@ return [
             'title'   => '1. Eligibility',
             'clauses' => [
                 ['1.1', 'Applicants must be between 16 and 50 years old, and must be an entrepreneur, aspiring leader, journalist or aspiring politician.'],
-                ['1.2', 'Applicants must be a student or young leader from Nigeria or Sierra Leone, or as otherwise approved by the Organisation.'],
+                ['1.2', 'Applicants must be a student or young leader, or as otherwise approved by the Organisation.'],
                 ['1.3', 'Applicants must provide accurate and verifiable personal information.'],
             ],
         ],
