@@ -51,7 +51,7 @@ function compEmailData(array $env): array
     $dl = compDeadline($cfg);
     $d['deadline_text']      = $dl ? $dl->setTimezone(new DateTimeZone('America/New_York'))->format('jS F, Y, g:i A') . ' Washington DC time' : '10th March, 2027';
     $d['visa_deadline_text'] = (string)($env['VISA_DEADLINE_TEXT'] ?? '28th February, 2027');
-    $d['whatsapp_url']       = (string)($env['WHATSAPP_GROUP_URL'] ?? '');
+    $wa = (string)($env['WHATSAPP_GROUP_URL'] ?? ''); $d['whatsapp_url'] = preg_match('~^https://~i', $wa) ? $wa : '';
     $d['min_votes']          = $cfg['min_votes'];
     $d['max_votes']          = $cfg['max_votes'];
     $d['head_name']          = (string)($env['HEAD_NAME'] ?? 'Jose David');
