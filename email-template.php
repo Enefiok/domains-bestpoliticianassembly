@@ -2,7 +2,7 @@
 
 if (!function_exists('bpaSocial')) {
     function bpaSocial(string $k): string {
-        $m = ['facebook' => 'https://www.facebook.com/bestpoliticians', 'instagram' => 'https://www.instagram.com/bestpolitician666', 'tiktok' => 'https://www.tiktok.com/@user8540388832663'];
+        $m = ['facebook' => 'https://www.facebook.com/profile.php?id=61580486464194', 'instagram' => 'https://www.instagram.com/bestpolitician666', 'tiktok' => 'https://www.tiktok.com/@user8540388832663'];
         return $m[$k] ?? '';
     }
 }
