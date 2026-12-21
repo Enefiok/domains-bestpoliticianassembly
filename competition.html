@@ -440,10 +440,20 @@
                         </select>
                     </div>
 
-                    <h3 class="text-base font-bold text-gray-900 border-l-4 border-[#1a3a6b] pl-3 uppercase pt-2">Education</h3>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1" for="profile-photo">Your profile picture <span class="text-red-500">*</span></label>
+                        <input type="file" name="Profile_Photo" id="profile-photo" required accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="w-full text-sm">
+                        <p class="mt-1 text-xs text-gray-500">A clear photo of your face (JPG, PNG or WebP, maximum 5MB). It is shown on your voting page.</p>
+                    </div>
+
+                    <h3 class="text-base font-bold text-gray-900 border-l-4 border-[#1a3a6b] pl-3 uppercase pt-2">Education / Business Details</h3>
                     <div>
                         <label class="block text-sm font-bold text-gray-700 mb-1">University / Institution <span class="text-red-500">*</span></label>
                         <input type="text" name="Institution" required maxlength="190" class="w-full p-3 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-[#1a3a6b] outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1" for="biz-name">Business Name <span class="text-red-500">*</span></label>
+                        <input type="text" name="Business_Name" id="biz-name" required maxlength="150" class="w-full p-3 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-[#1a3a6b] outline-none">
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
@@ -456,20 +466,6 @@
                         </div>
                     </div>
 
-                    <h3 class="text-base font-bold text-gray-900 border-l-4 border-[#1a3a6b] pl-3 uppercase pt-2">Supervisor / Mentor</h3>
-                    <p class="text-sm text-gray-600 -mt-3">We will email this person to confirm your identity and enrolment.</p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-sm font-bold text-gray-700 mb-1">Supervisor / Mentor Name <span class="text-red-500">*</span></label>
-                            <input type="text" name="Supervisor_Name" required maxlength="150" class="w-full p-3 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-[#1a3a6b] outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-bold text-gray-700 mb-1">Supervisor / Mentor Email <span class="text-red-500">*</span></label>
-                            <input type="email" name="Supervisor_Email" required maxlength="190" class="w-full p-3 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-[#1a3a6b] outline-none">
-                        </div>
-                    </div>
-
-                    <h3 class="text-base font-bold text-gray-900 border-l-4 border-[#1a3a6b] pl-3 uppercase pt-2">Your Business</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-sm font-bold text-gray-700 mb-1" for="biz-cat">What's your business category <span class="text-red-500">*</span></label>
@@ -505,6 +501,19 @@
                         <label class="block text-sm font-bold text-gray-700 mb-1" for="reg-doc">Business registration document (optional)</label>
                         <input type="file" name="Reg_Doc" id="reg-doc" accept=".pdf,.jpg,.jpeg,.png" class="w-full text-sm">
                         <p class="mt-1 text-xs text-gray-500">PDF, JPG or PNG, maximum 5MB.</p>
+                    </div>
+
+                    <h3 class="text-base font-bold text-gray-900 border-l-4 border-[#1a3a6b] pl-3 uppercase pt-2">Supervisor / Mentor</h3>
+                    <p class="text-sm text-gray-600 -mt-3">We will email this person to confirm your identity and enrolment.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">Supervisor / Mentor Name <span class="text-red-500">*</span></label>
+                            <input type="text" name="Supervisor_Name" required maxlength="150" class="w-full p-3 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-[#1a3a6b] outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">Supervisor / Mentor Email <span class="text-red-500">*</span></label>
+                            <input type="email" name="Supervisor_Email" required maxlength="190" class="w-full p-3 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-[#1a3a6b] outline-none">
+                        </div>
                     </div>
 
                     <h3 class="text-base font-bold text-gray-900 border-l-4 border-[#1a3a6b] pl-3 uppercase pt-2">Your Work</h3>
@@ -787,6 +796,8 @@
         function checkFiles() {
             const v = document.getElementById('video').files[0];
             if (v && v.size > 50 * MB) return 'Your video is larger than 50MB.';
+            const pp = document.getElementById('profile-photo').files[0];
+            if (pp && pp.size > 5 * MB) return 'Your profile picture must be 5MB or smaller.';
             const ph = document.getElementById('photos').files;
             if (ph.length > 5) return 'Please choose at most 5 pictures.';
             for (const f of ph) { if (f.size > 5 * MB) return 'Each picture must be 5MB or smaller.'; }

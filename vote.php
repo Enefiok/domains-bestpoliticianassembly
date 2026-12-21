@@ -29,7 +29,7 @@ $env = loadEnv(envPath());
 $cfg = compCfg($env);
 try {
     $pdo = getDb($env);
-    $st  = $pdo->prepare('SELECT id, app_code, first_name, last_name, institution, course, status FROM competition_applications WHERE app_code = ?');
+    $st  = $pdo->prepare('SELECT id, app_code, first_name, last_name, institution, course, status, profile_photo FROM competition_applications WHERE app_code = ?');
     $st->execute([$code]);
     $app = $st->fetch();
     $counted = $app ? compCountedVotes($pdo, (int)$app['id']) : 0;
@@ -57,11 +57,22 @@ $full = trim($app['first_name'] . ' ' . $app['last_name']);
 compPageStart('Vote for ' . $full);
 compCardStart();
 ?>
-    <h1 class="text-2xl font-black text-gray-900">Vote for <?= h($full) ?></h1>
+    <div class="flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
+        <?php if (!empty($app['profile_photo'])): ?>
+            <img src="candidate-photo.php?c=<?= h(rawurlencode((string)$app['app_code'])) ?>" alt="<?= h($full) ?>" width="120" height="120" class="h-28 w-28 shrink-0 rounded-full border-4 border-slate-200 object-cover shadow">
+        <?php else: ?>
+            <div class="flex h-28 w-28 shrink-0 items-center justify-center rounded-full bg-[#1a3a6b] text-3xl font-black text-white"><?= h(mb_strtoupper(mb_substr((string)$app['first_name'], 0, 1) . mb_substr((string)$app['last_name'], 0, 1))) ?></div>
+        <?php endif; ?>
+        <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-[#1a3a6b]">Vote for</p>
+            <h1 class="text-2xl font-black text-gray-900"><?= h($full) ?></h1>
+            <p class="mt-1 text-sm text-gray-600">Candidate ID: <strong><?= h($app['app_code']) ?></strong></p>
+        </div>
+    </div>
     <table class="mt-4 w-full text-left text-sm border border-slate-200">
         <tbody class="divide-y divide-slate-200">
-            <tr><th class="px-4 py-2 bg-slate-50 w-1/3">Candidate ID</th><td class="px-4 py-2"><?= h($app['app_code']) ?></td></tr>
-            <tr><th class="px-4 py-2 bg-slate-50">Institution</th><td class="px-4 py-2"><?= h($app['institution']) ?></td></tr>
+            
+            <tr><th class="px-4 py-2 bg-slate-50 w-1/3">Institution</th><td class="px-4 py-2"><?= h($app['institution']) ?></td></tr>
             <tr><th class="px-4 py-2 bg-slate-50">Course</th><td class="px-4 py-2"><?= h($app['course']) ?></td></tr>
         </tbody>
     </table>

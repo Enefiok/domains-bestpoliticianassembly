@@ -90,6 +90,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             error_log('competition-verify.php (admin notice): ' . $e->getMessage());
         }
 
+        if ($response === 'confirmed') {
+            try {
+                compSendMail($env, (string)$app['email'], $full, buildIdentityConfirmedEmail(compEmailData($env), $app));
+            } catch (Throwable $e) {
+                error_log('competition-verify.php (identity email): ' . $e->getMessage());
+            }
+        }
         $msg = $response === 'confirmed'
             ? 'Thank you. Your confirmation has been recorded and the applicant can now be endorsed.'
             : 'Thank you. Your answer has been recorded. The Organisation will review this application.';

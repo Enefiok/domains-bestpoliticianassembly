@@ -28,7 +28,7 @@ function compCfg(array $env): array
         'disability_slots' => (int)($env['DISABILITY_SLOTS'] ?? 10),
         'min_votes'  => (int)($env['MIN_VOTES'] ?? 88),
         'max_votes'  => (int)($env['MAX_VOTES'] ?? 200),
-        'deadline'   => (string)($env['VOTING_DEADLINE'] ?? '2027-02-07T23:59:59-05:00'),
+        'deadline'   => (string)($env['VOTING_DEADLINE'] ?? '2027-03-10T23:59:59-05:00'),
         // TODO(client): real chairperson name (Decision 8). Set CHAIRPERSON_NAME in .env.
         'chair'      => (string)($env['CHAIRPERSON_NAME'] ?? 'The Chairperson'),
         // TODO(client): confirm the venue shown in the supervisor email.
@@ -48,6 +48,13 @@ function compEmailData(array $env): array
     $d['venue']         = $cfg['venue'];
     $d['fee']           = $cfg['fee'];
     $d['vote_price']    = $cfg['vote_price'];
+    $dl = compDeadline($cfg);
+    $d['deadline_text']      = $dl ? $dl->setTimezone(new DateTimeZone('America/New_York'))->format('jS F, Y, g:i A') . ' Washington DC time' : '10th March, 2027';
+    $d['visa_deadline_text'] = (string)($env['VISA_DEADLINE_TEXT'] ?? '28th February, 2027');
+    $d['whatsapp_url']       = (string)($env['WHATSAPP_GROUP_URL'] ?? '');
+    $d['min_votes']          = $cfg['min_votes'];
+    $d['max_votes']          = $cfg['max_votes'];
+    $d['head_name']          = (string)($env['HEAD_NAME'] ?? 'Jose David');
     return $d;
 }
 
@@ -452,6 +459,7 @@ function compFinalizeVote(PDO $pdo, array $env, string $txRef, array $flw): stri
     if ($status === 'counted') {
         $vote['vote_ref'] = $ref;
         $vote['paid_at']  = date('Y-m-d H:i:s');
+        compNotifyAfterVote($pdo, $env, $vote, $app);
         try {
             compSendMail($env, (string)$vote['voter_email'], (string)$vote['voter_name'], buildVoterReceiptEmail(compEmailData($env), $vote, $app));
         } catch (Throwable $e) {
@@ -513,4 +521,63 @@ function compProcessPayment(PDO $pdo, array $env, string $txRef): string
         return 'unverified';
     }
     return compFinalizeVote($pdo, $env, $txRef, $flw) === 'already' ? 'already' : 'finalized';
-}
+}
+
+/* =====================================================================
+   Vote notifications and the candidate's "my votes" page
+   ===================================================================== */
+function compMyVotesSig(array $env, string $code): string
+{
+    return substr(hash_hmac('sha256', 'my-votes|' . $code, (string)($env['FLW_SECRET_KEY'] ?? '')), 0, 32);
+}
+
+function compMyVotesUrl(array $env, string $code): string
+{
+    $site = rtrim((string)$env['SITE_URL'], '/');
+    return $site . '/my-votes.php?c=' . rawurlencode($code) . '&s=' . compMyVotesSig($env, $code);
+}
+
+// After a vote is counted: tell the candidate, and send the gold email once at the minimum.
+// Never throws: a failed email must not undo a vote.
+function compNotifyAfterVote(PDO $pdo, array $env, array $vote, array $app): void
+{
+    try {
+        $cfg   = compCfg($env);
+        $d     = compEmailData($env);
+        $total = compCountedVotes($pdo, (int)$app['id']);
+        $to    = (string)$app['email'];
+        $name  = trim($app['first_name'] . ' ' . $app['last_name']);
+    } catch (Throwable $e) {
+        error_log('competition: notify setup failed: ' . $e->getMessage());
+        return;
+    }
+
+    try {
+        compSendMail($env, $to, $name, buildNewVoteEmail($d, $vote, $app, $total, compMyVotesUrl($env, (string)$app['app_code'])));
+    } catch (Throwable $e) {
+        error_log('competition: new-vote email failed for ' . $app['app_code'] . ': ' . $e->getMessage());
+    }
+
+    if ($total < $cfg['min_votes']) {
+        return;
+    }
+    if ($d['whatsapp_url'] === '') {
+        error_log('competition: WHATSAPP_GROUP_URL is missing in .env, milestone email skipped for ' . $app['app_code']);
+        return;
+    }
+    try {
+        $up = $pdo->prepare('UPDATE competition_applications SET milestone88_sent_at = NOW() WHERE id = ? AND milestone88_sent_at IS NULL');
+        $up->execute([(int)$app['id']]);
+        if ($up->rowCount() !== 1) {
+            return; // already sent
+        }
+        try {
+            compSendMail($env, $to, $name, buildMilestoneEmail($d, $app), (string)($env['ADMIN_EMAIL'] ?? ''));
+        } catch (Throwable $e) {
+            $pdo->prepare('UPDATE competition_applications SET milestone88_sent_at = NULL WHERE id = ?')->execute([(int)$app['id']]);
+            error_log('competition: milestone email failed for ' . $app['app_code'] . ': ' . $e->getMessage());
+        }
+    } catch (Throwable $e) {
+        error_log('competition: milestone step failed for ' . $app['app_code'] . ': ' . $e->getMessage());
+    }
+}

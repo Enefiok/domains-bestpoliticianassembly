@@ -277,3 +277,127 @@ function buildVoteConfirmEmail(array $d, array $vote, array $app, string $confir
         'alt'     => compAltText($b),
     ];
 }
+
+/* =====================================================================
+   5) Identity confirmed (sent to the applicant when the supervisor confirms)
+   ===================================================================== */
+function buildIdentityConfirmedEmail(array $d, array $app): array
+{
+    $full    = trim($app['first_name'] . ' ' . $app['last_name']);
+    $voteUrl = $d['site_url'] . '/vote.php?c=' . rawurlencode((string)$app['app_code']);
+
+    $b  = compEmailP('Dear ' . h($full) . ',');
+    $b .= compEmailP('We are pleased to inform you that your supervisor has confirmed your identity for the competition.');
+    $b .= compEmailP('You may now proceed to share your voting link with your supporters.');
+    $b .= compEmailP('Please note that voting ends on <strong>' . h($d['deadline_text']) . '</strong>.');
+    $b .= '<div style="margin:0 0 14px;text-align:center;">' . bpButtonHtml($voteUrl, 'COPY YOUR VOTING LINK', '#15803d') . '</div>';
+    $b .= compEmailP('Your voting link: <a href="' . h($voteUrl) . '" style="color:' . BP_NAVY . ';font-weight:bold;">' . h($voteUrl) . '</a>', 'font-size:12px;word-break:break-all;text-align:center;');
+    $b .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 16px;"><tr><td style="background:#fff7e0;border:1px solid #f0c75e;border-radius:8px;padding:12px 14px;font-size:13px;">'
+        . '<strong>Important Notice for International Participants:</strong><br>'
+        . 'If you are from a country that requires a visa to enter Thailand, please ensure you complete your voting before <strong>' . h($d['visa_deadline_text']) . '</strong>. '
+        . 'This will allow sufficient time for visa processing and application.'
+        . '</td></tr></table>';
+    $b .= compEmailP('Thank you for your participation, and we wish you the best of luck.');
+    $b .= compEmailP('Warm regards,');
+    $b .= '<p style="margin:0;">Best Politicians Assembly<br>Entrepreneurship Board</p>';
+
+    return [
+        'subject' => "Identity Confirmed \u{2013} Please Share Your Voting Link",
+        'html'    => compEmailShell($d, 'Identity Confirmed', 'Identity Confirmed', $b),
+        'alt'     => compAltText($b),
+    ];
+}
+
+/* =====================================================================
+   6) Someone voted for you (sent to the applicant after each counted vote)
+   ===================================================================== */
+function buildNewVoteEmail(array $d, array $vote, array $app, int $total, string $monitorUrl): array
+{
+    $full = trim($app['first_name'] . ' ' . $app['last_name']);
+
+    $b  = compEmailP('Dear ' . h($full) . ',');
+    $b .= compEmailP('<strong>' . h((string)$vote['voter_name']) . '</strong> has just voted for you.');
+    $b .= compEmailP('You now have <strong>' . $total . ' ' . ($total === 1 ? 'vote' : 'votes') . '</strong>.', 'font-size:16px;');
+    $b .= compEmailP('Minimum needed: ' . (int)$d['min_votes'] . ' votes. Maximum counted: ' . (int)$d['max_votes'] . ' votes.', 'font-size:12px;color:#555555;');
+    $b .= compEmailP('Click the link below to monitor your votes.');
+    $b .= '<div style="margin:0 0 14px;text-align:center;">' . bpButtonHtml($monitorUrl, 'MONITOR MY VOTES', BP_NAVY) . '</div>';
+    $b .= compEmailP('Warm regards,');
+    $b .= '<p style="margin:0;">Best Politicians Assembly<br>Entrepreneurship Board</p>';
+
+    return [
+        'subject' => (string)$vote['voter_name'] . ' has voted for you - you now have ' . $total . ($total === 1 ? ' vote' : ' votes'),
+        'html'    => compEmailShell($d, 'New vote', 'You have a new vote', $b),
+        'alt'     => compAltText($b),
+    ];
+}
+
+/* =====================================================================
+   7) Gold milestone email (sent once, when a candidate reaches the minimum votes)
+   ===================================================================== */
+function compEmailShellGold(array $d, string $title, string $headline, string $bodyHtml): string
+{
+    $gold  = '#c9a227';
+    $dark  = '#3b2f00';
+    $brand = h($d['brand']);
+    $year  = date('Y');
+
+    ob_start();
+    ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><?= h($title) ?></title>
+</head>
+<body style="margin:0;padding:0;background:#fbf3d5;font-family:Arial,Helvetica,sans-serif;color:#111111;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fbf3d5;">
+<tr><td align="center" style="padding:30px 10px;">
+  <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border:3px solid <?= $gold ?>;border-radius:16px;overflow:hidden;">
+    <tr><td align="center" bgcolor="<?= BP_NAVY ?>" style="background:<?= BP_NAVY ?>;padding:22px 20px;">
+      <img src="<?= h($d['logo_url']) ?>" alt="<?= $brand ?>" width="220" style="display:block;max-width:220px;height:auto;border:0;margin:0 auto;">
+    </td></tr>
+    <tr><td align="center" bgcolor="<?= $gold ?>" style="background:<?= $gold ?>;background-image:linear-gradient(135deg,#f7e08a,#c9a227 55%,#a67c00);padding:26px 20px;">
+      <h1 style="margin:0;font-size:22px;line-height:1.35;color:<?= $dark ?>;font-weight:bold;"><?= h($headline) ?></h1>
+    </td></tr>
+    <tr><td style="padding:26px 22px 30px;font-size:14px;line-height:1.65;color:#111111;">
+      <?= $bodyHtml ?>
+    </td></tr>
+    <tr><td align="center" bgcolor="<?= $gold ?>" style="background:<?= $gold ?>;padding:16px;color:<?= $dark ?>;">
+      <p style="margin:0;font-size:11px;font-weight:bold;">&copy; <?= $year ?> <?= $brand ?>. All rights reserved.</p>
+    </td></tr>
+  </table>
+</td></tr>
+</table>
+</body>
+</html>
+    <?php
+    return (string)ob_get_clean();
+}
+
+function buildMilestoneEmail(array $d, array $app): array
+{
+    $min  = (int)$d['min_votes'];
+    $max  = (int)$d['max_votes'];
+    $head = h($d['head_name']);
+    $wa   = (string)$d['whatsapp_url'];
+
+    $b  = compEmailP('Dear Esteemed Participant,');
+    $b .= compEmailP('I am ' . $head . ', Head of the Entrepreneurship Board at Best Politicians Assembly.');
+    $b .= compEmailP('On behalf of the Board, I am delighted to congratulate you on achieving a significant milestone of <strong>' . $min . ' votes and above</strong> in the ongoing competition. We sincerely appreciate the trust you have placed in us by choosing to participate, and we commend your commitment and effort thus far.');
+    $b .= compEmailP('Please be informed that this email does not constitute the final selection of candidates. It is issued exclusively to candidates who have successfully attained the minimum votes required to advance to the next stage of the selection process.');
+    $b .= compEmailP('To ensure you receive timely updates regarding the selection, we kindly invite you to join our official Entrepreneurship WhatsApp Group via the link below:');
+    $b .= '<div style="margin:0 0 14px;text-align:center;">' . bpButtonHtml($wa, 'JOIN THE WHATSAPP GROUP', '#b8860b') . '</div>';
+    $b .= compEmailP('Link: <a href="' . h($wa) . '" style="color:#8a6508;font-weight:bold;">' . h($wa) . '</a>', 'font-size:12px;word-break:break-all;text-align:center;');
+    $b .= compEmailP('In the meantime, we kindly encourage you to complete your votes up to <strong>' . $max . ' votes</strong> to further strengthen your candidacy.');
+    $b .= compEmailP('Thank you once again for your dedication and participation. We look forward to guiding you through the next phase of the competition.');
+    $b .= compEmailP('Yours sincerely,');
+    $b .= '<p style="margin:0;"><strong>' . $head . '</strong><br>Head of Entrepreneurship Board<br>Best Politicians Assembly<br>'
+        . 'entrepreneurshipboard.bangkok.bestpoliticianassembly.org</p>';
+
+    return [
+        'subject' => 'Congratulations on Achieving ' . $min . " Votes and Above \u{2014} Invitation to Join the Next Stage",
+        'html'    => compEmailShellGold($d, 'Congratulations', 'Congratulations on Achieving ' . $min . ' Votes and Above', $b),
+        'alt'     => compAltText($b),
+    ];
+}

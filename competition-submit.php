@@ -64,6 +64,7 @@ $termsOk    = compField('Terms', 5) === '1';
 $bizCat     = compField('Business_Category', 80);
 $bizCatOther = compField('Business_Category_Other', 80);
 $bizStage   = compField('Business_Stage', 40);
+$bizName    = compField('Business_Name', 150);
 $fbUrl      = compField('Facebook_URL', 300);
 $igUrl      = compField('Instagram_URL', 300);
 $ttUrl      = compField('TikTok_URL', 300);
@@ -134,6 +135,9 @@ if (!in_array($bizStage, COMP_BUSINESS_STAGES, true)) {
     compFail('Please go back and choose the stage of your business.');
 }
 
+if ($bizName === '') {
+    compFail('Please go back and enter your business name.');
+}
 // Social media links are optional. Each must be a link on its own site.
 function compSocialUrl(string $v, array $hosts, string $label): ?string
 {
@@ -181,7 +185,7 @@ if ($isDisability) {
 
 /* ---------- check the uploaded files (nothing is saved until they all pass) ---------- */
 
-$videoChk = $regChk = null;
+$videoChk = $regChk = $profileChk = null;
 $photoChk = [];
 try {
     if (empty($_FILES['Video']) || (int)($_FILES['Video']['error'] ?? 4) === UPLOAD_ERR_NO_FILE) {
@@ -189,6 +193,11 @@ try {
     }
     $videoChk = compCheckUpload($_FILES['Video'], COMP_VIDEO_MAX,
         ['video/mp4' => 'mp4', 'video/quicktime' => 'mov', 'video/webm' => 'webm'], 'Your video (MP4, MOV or WebM)');
+    if (empty($_FILES['Profile_Photo']) || (int)($_FILES['Profile_Photo']['error'] ?? 4) === UPLOAD_ERR_NO_FILE) {
+        throw new RuntimeException('Please go back and upload your profile picture.');
+    }
+    $profileChk = compCheckUpload($_FILES['Profile_Photo'], COMP_PHOTO_MAX,
+        ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'], 'Your profile picture (JPG, PNG or WebP)');
 
     $photos = compFilesList('Photos');
     if (count($photos) < 1) {
@@ -253,6 +262,8 @@ try {
     // Save the files only now that every check has passed
     $videoFile = compStoreUpload($env, $videoChk);
     $stored[]  = $videoFile;
+    $profileFile = compStoreUpload($env, $profileChk);
+    $stored[]    = $profileFile;
     $photoFiles = [];
     foreach ($photoChk as $c) {
         $n = compStoreUpload($env, $c);
@@ -274,13 +285,13 @@ try {
             'UPDATE competition_applications SET first_name = ?, last_name = ?, phone = ?, country = ?, dob = ?,
                 institution = ?, course = ?, level_year = ?, supervisor_name = ?, supervisor_email = ?, pitch = ?,
                 business_category = ?, business_stage = ?, facebook_url = ?, instagram_url = ?, tiktok_url = ?,
-                video_file = ?, photo_files = ?, reg_doc_file = ?, disability_access = ?, disability_type = ?,
+                video_file = ?, photo_files = ?, reg_doc_file = ?, business_name = ?, profile_photo = ?, disability_access = ?, disability_type = ?,
                 fee_tx_ref = ?, fee_amount = ?, terms_accepted_at = NOW()
              WHERE id = ?'
         );
         $up->execute([$first, $last, $phone, $country, $dobRaw, $institution, $course, $level, $supName, $supEmail,
                       $pitch !== '' ? $pitch : null,
-                      $bizCat, $bizStage, $fbUrl, $igUrl, $ttUrl, $videoFile, $photosJson, $regFile,
+                      $bizCat, $bizStage, $fbUrl, $igUrl, $ttUrl, $videoFile, $photosJson, $regFile, $bizName, $profileFile,
                       $isDisability ? 1 : 0, $disabilityType,
                       $txRef, $fee, $id]);
     } else {
@@ -289,13 +300,13 @@ try {
                 (first_name, last_name, email, phone, country, dob, institution, course, level_year,
                  supervisor_name, supervisor_email, pitch, supervisor_token, fee_tx_ref, fee_amount, terms_accepted_at,
                  business_category, business_stage, facebook_url, instagram_url, tiktok_url,
-                 video_file, photo_files, reg_doc_file, disability_access, disability_type)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                 video_file, photo_files, reg_doc_file, business_name, profile_photo, disability_access, disability_type)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
         );
         // The real references need the new row id, so a temporary tx_ref is used for the insert
         $ins->execute([$first, $last, $email, $phone, $country, $dobRaw, $institution, $course, $level, $supName, $supEmail,
                        $pitch !== '' ? $pitch : null, bin2hex(random_bytes(16)), 'TMP-' . bin2hex(random_bytes(8)), $fee,
-                       $bizCat, $bizStage, $fbUrl, $igUrl, $ttUrl, $videoFile, $photosJson, $regFile,
+                       $bizCat, $bizStage, $fbUrl, $igUrl, $ttUrl, $videoFile, $photosJson, $regFile, $bizName, $profileFile,
                        $isDisability ? 1 : 0, $disabilityType]);
         $id    = (int)$pdo->lastInsertId();
         $code  = compAppCode($id);
