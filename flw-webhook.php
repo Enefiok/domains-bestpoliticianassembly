@@ -27,6 +27,20 @@ if ($hash === '' || $sent === '' || !hash_equals($hash, $sent)) {
 $payload = json_decode((string)file_get_contents('php://input'), true);
 $txRef   = is_array($payload) ? (string)($payload['data']['tx_ref'] ?? '') : '';
 
+// City page payments (CITY- references)
+if (preg_match('/^CITY-[a-f0-9]{16}$/', $txRef)) {
+    try {
+        require_once __DIR__ . '/city-finalize.php';
+        http_response_code(200);
+        echo cityFinalize(getDb($env), $env, $txRef);
+    } catch (Throwable $e) {
+        error_log('flw-webhook.php (city): ' . $e->getMessage());
+        http_response_code(500);
+        echo 'Error';
+    }
+    exit;
+}
+
 // Not a payment we know how to handle: answer 200 so Flutterwave stops retrying
 if (!compValidTxRef($txRef)) {
     http_response_code(200);
