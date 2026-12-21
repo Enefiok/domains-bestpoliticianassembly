@@ -368,7 +368,7 @@ function buildItineraryHtml(array $d, ?array $program = null): string
 <?php endforeach; ?>
 
   <div class="band-bottom">
-    <?= $site ?> &nbsp;&middot;&nbsp; &ldquo;Master Diplomacy, Leadership and Negotiations&rdquo;
+    <?= $site ?> &nbsp;&middot;&nbsp; &ldquo;Raising the next generations of Politicians&rdquo;
   </div>
 
 </body>

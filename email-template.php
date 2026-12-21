@@ -1,4 +1,11 @@
 <?php
+
+if (!function_exists('bpaSocial')) {
+    function bpaSocial(string $k): string {
+        $m = ['facebook' => 'https://www.facebook.com/bestpoliticians', 'instagram' => 'https://www.instagram.com/bestpoliticians', 'tiktok' => 'https://www.tiktok.com/@bestpoliticians'];
+        return $m[$k] ?? '';
+    }
+}
 // Blocks anyone from opening this file directly in a browser
 if (!defined('APP_MAIL')) {
     http_response_code(403);
@@ -171,20 +178,20 @@ function buildApplicantEmail(array $d): string
       <tr><td align="center" style="padding:20px 20px 28px;font-size:14px;line-height:1.7;">
         <p style="margin:0 0 16px;font-weight:bold;">Please wait for further information through email or Social media handles of <?= $brand ?>.</p>
         <p style="margin:0 0 12px;">More Details : <a href="<?= h($d['site_url']) ?>" style="color:<?= $link ?>;font-weight:bold;"><?= h($d['site_url']) ?></a></p>
-        <p style="margin:0 0 12px;">Facebook : <a href="<?= h($d['facebook']) ?>" style="color:<?= $link ?>;font-weight:bold;">Best Politicians Assembly</a></p>
-        <p style="margin:0 0 12px;">Instagram : <a href="<?= h($d['instagram']) ?>" style="color:<?= $link ?>;font-weight:bold;">Best Politicians Assembly</a></p>
+        <p style="margin:0 0 12px;">Facebook : <a href="<?= h(bpaSocial('facebook')) ?>" style="color:<?= $link ?>;font-weight:bold;">BestPoliticians</a></p>
+        <p style="margin:0 0 12px;">Instagram : <a href="<?= h(bpaSocial('instagram')) ?>" style="color:<?= $link ?>;font-weight:bold;">@BestPoliticians</a></p>
         <?php if (!empty($d['tiktok'])): ?>
-        <p style="margin:0 0 16px;">TikTok : <a href="<?= h($d['tiktok']) ?>" style="color:<?= $link ?>;font-weight:bold;">Best Politicians Assembly</a></p>
+        <p style="margin:0 0 16px;">TikTok : <a href="<?= h(bpaSocial('tiktok')) ?>" style="color:<?= $link ?>;font-weight:bold;">@BestPoliticians</a></p>
         <?php endif; ?>
         <p style="margin:0 0 16px;">Should you have any questions, feel free to reach us out at<br><a href="mailto:<?= h($d['contact_email']) ?>" style="color:<?= $link ?>;font-weight:bold;"><?= h($d['contact_email']) ?></a> We will be happy to assist you.</p>
         <p style="margin:0 0 16px;font-weight:bold;">We look forward to meeting you in <?= $location ?>!</p>
-        <p style="margin:0;">Once again, thank you for registering yourself as a part of this powerful Diplomatic Conference!</p>
+        <p style="margin:0;">Once again, thank you for registering yourself as a part of this powerful political Assembly!</p>
       </td></tr>
 
       <!-- Footer -->
       <tr><td align="center" bgcolor="<?= $accent ?>" style="background:<?= $accent ?>;padding:20px;color:#ffffff;">
         <p style="margin:0 0 8px;font-size:11px;font-weight:bold;">&copy; <?= $year ?> <?= $brand ?>. All rights reserved.</p>
-        <p style="margin:0;font-size:11px;font-weight:bold;font-style:italic;">&ldquo;Master Diplomacy, Leadership and Negotiations&rdquo;</p>
+        <p style="margin:0;font-size:11px;font-weight:bold;font-style:italic;">&ldquo;Raising the next generations of Politicians&rdquo;</p>
       </td></tr>
 
     </table>
@@ -334,21 +341,21 @@ function buildApprovalEmail(array $d): string
       <tr><td align="center" style="padding:14px 20px 28px;font-size:13px;line-height:1.7;">
         <p style="margin:0 0 12px;">Full terms: <a href="<?= h($siteUrl) ?>/terms-and-conditions.html" style="color:<?= $link ?>;font-weight:bold;"><?= h($siteUrl) ?>/terms-and-conditions.html</a></p>
         <p style="margin:0 0 12px;">More Details : <a href="<?= h($d['site_url']) ?>" style="color:<?= $link ?>;font-weight:bold;"><?= h($d['site_url']) ?></a></p>
-        <p style="margin:0 0 12px;">Facebook : <a href="<?= h($d['facebook']) ?>" style="color:<?= $link ?>;font-weight:bold;">Best Politicians Assembly</a></p>
-        <p style="margin:0 0 12px;">Instagram : <a href="<?= h($d['instagram']) ?>" style="color:<?= $link ?>;font-weight:bold;">Best Politicians Assembly</a></p>
+        <p style="margin:0 0 12px;">Facebook : <a href="<?= h(bpaSocial('facebook')) ?>" style="color:<?= $link ?>;font-weight:bold;">BestPoliticians</a></p>
+        <p style="margin:0 0 12px;">Instagram : <a href="<?= h(bpaSocial('instagram')) ?>" style="color:<?= $link ?>;font-weight:bold;">@BestPoliticians</a></p>
         <?php if (!empty($d['tiktok'])): ?>
-        <p style="margin:0 0 16px;">TikTok : <a href="<?= h($d['tiktok']) ?>" style="color:<?= $link ?>;font-weight:bold;">Best Politicians Assembly</a></p>
+        <p style="margin:0 0 16px;">TikTok : <a href="<?= h(bpaSocial('tiktok')) ?>" style="color:<?= $link ?>;font-weight:bold;">@BestPoliticians</a></p>
         <?php endif; ?>
         <p style="margin:0 0 14px;">Should you have any questions, feel free to reach us out at<br><a href="mailto:<?= h($d['contact_email']) ?>" style="color:<?= $link ?>;font-weight:bold;"><?= h($d['contact_email']) ?></a> We will be happy to assist you.</p>
         <p style="margin:0 0 14px;font-weight:bold;">We look forward to meeting you in <?= $location ?>!</p>
-        <p style="margin:0;font-weight:bold;">Once again, Congratulations on becoming a vital part of this powerful Diplomatic Conference!</p>
+        <p style="margin:0;font-weight:bold;">Once again, Congratulations on becoming a vital part of this powerful political Assembly!</p>
       </td></tr>
 
       <!-- Footer -->
       <tr><td align="center" bgcolor="<?= $accent ?>" style="background:<?= $accent ?>;padding:20px;color:#ffffff;">
         <p style="margin:0 0 8px;font-size:11px;font-weight:bold;">&copy; <?= $year ?> <?= $brand ?>. All rights reserved.</p>
         <table role="presentation" width="120" cellpadding="0" cellspacing="0" style="margin:0 auto 8px;"><tr><td height="1" style="height:1px;line-height:1px;font-size:1px;background:#ffffff;">&nbsp;</td></tr></table>
-        <p style="margin:0;font-size:11px;font-weight:bold;font-style:italic;">&ldquo;Master Diplomacy, Leadership and Negotiations&rdquo;</p>
+        <p style="margin:0;font-size:11px;font-weight:bold;font-style:italic;">&ldquo;Raising the next generations of Politicians&rdquo;</p>
       </td></tr>
 
     </table>
