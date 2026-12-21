@@ -40,8 +40,23 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     if (isset($map[$act]) && $id > 0) {
         // Never touch an application whose fee has not been paid
         $st = $pdo->prepare("UPDATE competition_applications SET status = ? WHERE id = ? AND status <> 'pending_payment'");
+        $pv = $pdo->prepare('SELECT status FROM competition_applications WHERE id = ?');
+        $pv->execute([$id]);
+        $prevStatus = (string)$pv->fetchColumn();
         $st->execute([$map[$act], $id]);
         $notice = $st->rowCount() ? 'Updated.' : 'No change (unpaid or not found).';
+        if ($act === 'verify' && $st->rowCount() === 1 && $prevStatus !== 'verified') {
+            try {
+                $ap = $pdo->prepare('SELECT * FROM competition_applications WHERE id = ?');
+                $ap->execute([$id]);
+                $row = $ap->fetch();
+                if ($row) {
+                    compSendMail($env, (string)$row['email'], trim($row['first_name'] . ' ' . $row['last_name']), buildIdentityConfirmedEmail(compEmailData($env), $row));
+                }
+            } catch (Throwable $e) {
+                error_log('admin-competition.php (identity email): ' . $e->getMessage());
+            }
+        }
     }
 }
 
@@ -88,8 +103,8 @@ $csrf = compCsrfToken();
   <td><?= h($r['institution']) ?></td>
   <td><?= h($r['supervisor_response']) ?></td>
   <td><?= h($r['status']) ?></td>
-  <td><?= (int)$r['counted'] ?></td>
-  <td><?= (int)$r['not_counted'] ?></td><td><?= h(($r['business_category'] ?? '') . ' / ' . ($r['business_stage'] ?? '')) ?></td><td><?= !empty($r['disability_access']) ? 'YES' : '' ?></td><td><a href="admin-competition-view.php?key=<?= h(rawurlencode($given)) ?>&amp;c=<?= h(rawurlencode((string)$r['app_code'])) ?>" target="_blank">View</a></td>
+  <td><?= (int)$r['counted'] ?><?= !empty($r['milestone88_sent_at']) ? ' &#9733;' : '' ?></td>
+  <td><?= (int)$r['not_counted'] ?></td><td><?= h(($r['business_name'] ?? '') . ' - ' . ($r['business_category'] ?? '') . ' / ' . ($r['business_stage'] ?? '')) ?></td><td><?= !empty($r['disability_access']) ? 'YES' : '' ?></td><td><a href="admin-competition-view.php?key=<?= h(rawurlencode($given)) ?>&amp;c=<?= h(rawurlencode((string)$r['app_code'])) ?>" target="_blank">View</a></td>
   <td>
   <?php foreach (['verify' => 'Mark verified', 'reject' => 'Reject', 'disqualify' => 'Disqualify'] as $a => $label): ?>
     <form method="post" action="admin-competition.php?key=<?= h(rawurlencode($given)) ?>">
