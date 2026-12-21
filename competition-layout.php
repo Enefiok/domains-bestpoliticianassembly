@@ -67,8 +67,8 @@ function compPageStart(string $title, bool $noindex = true): void
                         </a>
                         <div class="dropdown-menu">
                             <a href="register.html" class="dropdown-item">Bangkok, Thailand</a>
-                            <a href="register.html" class="dropdown-item">Bucharest, Romania</a>
-                            <a href="register.html" class="dropdown-item">Brussels, Belgium</a>
+                            <a href="register.html" class="dropdown-item">Warsaw, Poland</a>
+                            <a href="register.html" class="dropdown-item">Belgrade, Serbia</a>
                         </div>
                     </li>
                     <li class="dropdown-container">
@@ -122,8 +122,8 @@ function compPageStart(string $title, bool $noindex = true): void
                 </button>
                 <div class="mobile-dropdown-menu hidden pl-4 pt-1 pb-2 space-y-2 border-l border-blue-800/60 ml-2 mt-1">
                     <a href="register.html" class="block text-sm text-gray-200 hover:text-white py-1">Bangkok, Thailand</a>
-                    <a href="register.html" class="block text-sm text-gray-200 hover:text-white py-1">Bucharest, Romania</a>
-                    <a href="register.html" class="block text-sm text-gray-200 hover:text-white py-1">Brussels, Belgium</a>
+                    <a href="register.html" class="block text-sm text-gray-200 hover:text-white py-1">Warsaw, Poland</a>
+                    <a href="register.html" class="block text-sm text-gray-200 hover:text-white py-1">Belgrade, Serbia</a>
                 </div>
             </li>
             <li><a href="get-visa.html" class="block text-white hover:text-gray-200 transition-colors py-2">Get Visa</a></li>
@@ -212,10 +212,10 @@ function compPageEnd(): void
                             <iconify-icon icon="lucide:chevron-right" class="text-white text-sm"></iconify-icon> BANGKOK, THAILAND
                         </a>
                         <a href="register.html" class="flex items-center gap-2 text-gray-200 hover:text-white transition-colors">
-                            <iconify-icon icon="lucide:chevron-right" class="text-white text-sm"></iconify-icon> BUCHAREST , ROMANIA
+                            <iconify-icon icon="lucide:chevron-right" class="text-white text-sm"></iconify-icon> WARSAW, POLAND
                         </a>
                         <a href="register.html" class="flex items-center gap-2 text-gray-200 hover:text-white transition-colors">
-                            <iconify-icon icon="lucide:chevron-right" class="text-white text-sm"></iconify-icon> BRUSSEL, BELGIUM
+                            <iconify-icon icon="lucide:chevron-right" class="text-white text-sm"></iconify-icon> BELGRADE, SERBIA
                         </a>
                     </div>
                 </div>

@@ -34,8 +34,6 @@ function bpPaymentUrl(array $d): string
 
     $pages = [
         'BANGKOK'   => 'payment-bangkok.html',
-        'BUCHAREST' => 'payment-bucharest.html',
-        'BRUSSELS'  => 'payment-brussels.html',
     ];
     $page = 'payment.html'; // fallback
     $loc  = (string)($d['location'] ?? '');
