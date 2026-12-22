@@ -2,7 +2,7 @@
 
 if (!function_exists('bpaSocial')) {
     function bpaSocial(string $k): string {
-        $m = ['facebook' => 'https://www.facebook.com/profile.php?id=61580486464194', 'instagram' => 'https://www.instagram.com/bestpolitician666', 'tiktok' => 'https://www.tiktok.com/@user8540388832663'];
+        $m = ['facebook' => 'https://www.facebook.com/profile.php?id=61580486464194', 'instagram' => 'https://www.instagram.com/bestpoliticians2026', 'tiktok' => 'https://www.tiktok.com/@user8540388832663'];
         return $m[$k] ?? '';
     }
 }
@@ -177,7 +177,7 @@ function buildApplicantEmail(array $d): string
         <p style="margin:0 0 16px;font-weight:bold;">Please wait for further information through email or Social media handles of <?= $brand ?>.</p>
         <p style="margin:0 0 12px;">More Details : <a href="<?= h($d['site_url']) ?>" style="color:<?= $link ?>;font-weight:bold;"><?= h($d['site_url']) ?></a></p>
         <p style="margin:0 0 12px;">Facebook : <a href="<?= h(bpaSocial('facebook')) ?>" style="color:<?= $link ?>;font-weight:bold;">BestPoliticians</a></p>
-        <p style="margin:0 0 12px;">Instagram : <a href="<?= h(bpaSocial('instagram')) ?>" style="color:<?= $link ?>;font-weight:bold;">@bestpolitician666</a></p>
+        <p style="margin:0 0 12px;">Instagram : <a href="<?= h(bpaSocial('instagram')) ?>" style="color:<?= $link ?>;font-weight:bold;">@bestpoliticians2026</a></p>
         <?php if (!empty($d['tiktok'])): ?>
         <p style="margin:0 0 16px;">TikTok : <a href="<?= h(bpaSocial('tiktok')) ?>" style="color:<?= $link ?>;font-weight:bold;">@user8540388832663</a></p>
         <?php endif; ?>
@@ -340,7 +340,7 @@ function buildApprovalEmail(array $d): string
         <p style="margin:0 0 12px;">Full terms: <a href="<?= h($siteUrl) ?>/terms-and-conditions.html" style="color:<?= $link ?>;font-weight:bold;"><?= h($siteUrl) ?>/terms-and-conditions.html</a></p>
         <p style="margin:0 0 12px;">More Details : <a href="<?= h($d['site_url']) ?>" style="color:<?= $link ?>;font-weight:bold;"><?= h($d['site_url']) ?></a></p>
         <p style="margin:0 0 12px;">Facebook : <a href="<?= h(bpaSocial('facebook')) ?>" style="color:<?= $link ?>;font-weight:bold;">BestPoliticians</a></p>
-        <p style="margin:0 0 12px;">Instagram : <a href="<?= h(bpaSocial('instagram')) ?>" style="color:<?= $link ?>;font-weight:bold;">@bestpolitician666</a></p>
+        <p style="margin:0 0 12px;">Instagram : <a href="<?= h(bpaSocial('instagram')) ?>" style="color:<?= $link ?>;font-weight:bold;">@bestpoliticians2026</a></p>
         <?php if (!empty($d['tiktok'])): ?>
         <p style="margin:0 0 16px;">TikTok : <a href="<?= h(bpaSocial('tiktok')) ?>" style="color:<?= $link ?>;font-weight:bold;">@user8540388832663</a></p>
         <?php endif; ?>

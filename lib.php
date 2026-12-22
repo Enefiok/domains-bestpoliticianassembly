@@ -100,7 +100,7 @@ function emailData(array $env, string $name, string $country, string $location, 
         // TODO(client): confirm the real Facebook, Instagram and TikTok URLs (Decision 6),
         // then put them in .env and make the website footers use the same ones.
         'facebook'      => $env['FACEBOOK_URL'] ?? 'https://www.facebook.com/profile.php?id=61580486464194',
-        'instagram'     => $env['INSTAGRAM_URL'] ?? 'https://www.instagram.com/bestpolitician666',
+        'instagram'     => $env['INSTAGRAM_URL'] ?? 'https://www.instagram.com/bestpoliticians2026',
         'tiktok'        => $env['TIKTOK_URL'] ?? 'https://www.tiktok.com/@user8540388832663',
     ];
 }
