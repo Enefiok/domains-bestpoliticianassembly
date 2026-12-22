@@ -54,7 +54,7 @@ function compEmailData(array $env): array
     $wa = (string)($env['WHATSAPP_GROUP_URL'] ?? ''); $d['whatsapp_url'] = preg_match('~^https://~i', $wa) ? $wa : '';
     $d['min_votes']          = $cfg['min_votes'];
     $d['max_votes']          = $cfg['max_votes'];
-    $d['head_name']          = (string)($env['HEAD_NAME'] ?? 'Jose David');
+    $d['head_name']          = (string)($env['HEAD_NAME'] ?? "Jos\u{E9} David L\u{F3}pez");
     return $d;
 }
 
