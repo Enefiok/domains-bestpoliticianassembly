@@ -250,7 +250,7 @@
                         <div id="progress-bar" class="bg-[#1a3a6b] h-full transition-all duration-300" style="width: 33%;"></div>
                     </div>
                 </div>
-                <form action="send-email.php" method="POST" id="multistep-form">
+                <form action="send-email.php" method="POST" id="multistep-form" enctype="multipart/form-data">
                     <input type="hidden" name="subject" id="email-subject" value="New Registration Submission">
                     <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
                     <input type="hidden" name="Selected_Destination" id="input-destination" value="">
@@ -303,6 +303,12 @@
                                 <label class="block text-sm font-bold text-gray-700 mb-1">Confirm Email <span class="text-red-500">*</span></label>
                                 <input type="email" placeholder="Confirm Email" required class="w-full p-3 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-[#1a3a6b] outline-none">
                             </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">Your Photo <span class="text-red-500">*</span></label>
+                            <input type="file" name="Photo" id="photo-input" accept="image/jpeg,image/png,image/webp" required class="w-full p-3 border border-slate-300 rounded-lg text-sm bg-white">
+                            <p class="mt-1 text-xs text-gray-500">A clear photo of your face (JPG, PNG or WebP, up to 8 MB). We use it to create your personal flyer, which is emailed to you.</p>
+                            <p id="photo-error" class="mt-1 text-xs text-red-600 hidden"></p>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
@@ -586,5 +592,16 @@
         }
     </script>
     <script src="script.js"></script>
+<script>
+document.getElementById('photo-input').addEventListener('change', function () {
+  var f = this.files[0], err = document.getElementById('photo-error');
+  err.classList.add('hidden');
+  if (f && f.size > 8 * 1024 * 1024) {
+    this.value = '';
+    err.textContent = 'This photo is too big. Please choose one under 8 MB.';
+    err.classList.remove('hidden');
+  }
+});
+</script>
 </body>
 </html>

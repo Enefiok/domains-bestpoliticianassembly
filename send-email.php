@@ -7,6 +7,7 @@ define('APP_MAIL', true);
 
 require __DIR__ . '/lib.php';
 require __DIR__ . '/email-template.php';
+require __DIR__ . '/flyer.php';
 
 /* ---------- helpers ---------- */
 
@@ -60,6 +61,11 @@ if ($firstName === '' || $lastName === '' || !filter_var($email, FILTER_VALIDATE
     fail('Please go back and check your name and email address.');
 }
 
+// Optional profile photo (used for the flyer). Wrong type or size = ask the person to fix it.
+$photoErr = isset($_FILES['Photo']) ? bpCheckPhoto($_FILES['Photo']) : 'no-file';
+if ($photoErr !== '' && $photoErr !== 'no-file') {
+    fail($photoErr);
+}
 // "BANGKOK, THAILAND (2ND-4TH MARCH, 2027)"  ->  location + date
 $destination = field('Selected_Destination');
 $location    = $destination;
@@ -135,6 +141,19 @@ try {
     $user->Body    = $html;
     $user->AltBody = "Dear $firstName $lastName, your registration for the conference in $location ($eventDate) has been received and is under review. "
                    . 'Shortlisted applicants will be contacted by email within 48 hours.';
+    // Profile flyer with the delegate's photo (skipped if there is no photo or GD is missing)
+    if ($photoErr === '' && bpFlyerAvailable()) {
+        $flyer = bpMakeFlyer([
+            'photo'    => $_FILES['Photo']['tmp_name'],
+            'name'     => "$firstName $lastName",
+            'location' => $location,
+            'date'     => $eventDate,
+            'logo'     => __DIR__ . '/assets/images/logo-dark.png',
+        ]);
+        if ($flyer !== null) {
+            $user->addStringAttachment($flyer, 'Best-Politicians-Assembly-Flyer.jpg', 'base64', 'image/jpeg');
+        }
+    }
     $user->send();
 } catch (Exception $e) {
     // The organizers already have the registration, so don't block the applicant.
