@@ -308,7 +308,7 @@ function flwCreatePayment(array $env, string $txRef, float $amount, string $emai
         'redirect_url'    => $site . '/flw-callback.php',
         'payment_options' => 'card', // the terms say card only
         'customer'        => ['email' => $email, 'name' => $name],
-        'customizations'  => ['title' => $title, 'logo' => $site . '/assets/images/logo2.jpeg'],
+        'customizations'  => ['title' => $title, 'logo' => $site . '/assets/images/logo-main.png'],
         'meta'            => $meta,
     ]);
     $link = (string)($res['data']['link'] ?? '');

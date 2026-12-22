@@ -90,7 +90,7 @@ function emailData(array $env, string $name, string $country, string $location, 
         'location'      => $location,
         'date'          => $date,
         // Deep-blue logo. Override with LOGO_URL in .env if you move or replace it.
-        'logo_url'      => $env['LOGO_URL'] ?? ($site . '/assets/images/logo2.jpeg'),
+        'logo_url'      => $env['LOGO_URL'] ?? ($site . '/assets/images/logo-main.png'),
         'site_url'      => $site,
         // "Do you need a visa" page, used by the "click here" link in the terms. Override with VISA_URL in .env.
         'visa_url'      => $env['VISA_URL'] ?? ($site . '/get-visa.html'),
