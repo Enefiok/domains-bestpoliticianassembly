@@ -109,3 +109,25 @@ document.addEventListener('keydown', (e) => {
 })();
 console.log('%c Best Politicians', 'background: #1a3a6b; color: white; font-size: 20px; font-weight: bold; padding: 10px; border-radius: 5px;');
 console.log('%c Thank you for visiting! Need help? Contact us at info@bestpoliticians.org', 'font-size: 14px;');
+/* bpa-2026-12-22 active nav link */
+document.addEventListener('DOMContentLoaded', function () {
+  var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  var alias = [
+    [/^(who-we-are|what-we-do)\.html$/, 'who-we-are.html'],
+    [/^(register|thank-you)\.html$/, 'register.html'],
+    [/^payment.*\.html$/, 'terms-and-conditions.html'],
+    [/^(get-visa|visa-packages)\.html$/, 'get-visa.html'],
+    [/^(competition.*|vote\.php)$/, 'competition.html']
+  ];
+  var target = page;
+  alias.forEach(function (a) { if (a[0].test(page)) target = a[1]; });
+  function file(h) { return (h || '').split('#')[0].split('?')[0].split('/').pop().toLowerCase(); }
+  document.querySelectorAll('header nav > ul > li > a, #mobile-menu > ul > li > a').forEach(function (a) {
+    if (file(a.getAttribute('href')) === target) { a.classList.add('is-active'); a.setAttribute('aria-current', 'page'); }
+  });
+  document.querySelectorAll('#mobile-menu .mobile-dropdown').forEach(function (li) {
+    var hit = false;
+    li.querySelectorAll('.mobile-dropdown-menu a').forEach(function (a) { if (file(a.getAttribute('href')) === target) hit = true; });
+    if (hit) { var b = li.querySelector('.mobile-dropdown-btn'); if (b) b.classList.add('is-active'); }
+  });
+});

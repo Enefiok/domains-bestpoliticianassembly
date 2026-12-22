@@ -117,3 +117,14 @@ html {
   opacity: 1;
   transform: translateY(0);
 }
+/* bpa-2026-12-22 */
+header a.shrink-0{display:flex !important;align-items:center;gap:.7rem;margin-right:0 !important}
+header a.shrink-0 img{width:58px !important;height:58px !important;object-fit:contain !important}
+header a.shrink-0::after{content:"BEST POLITICIANS\A ASSEMBLY";white-space:pre;color:#fff;font-weight:800;font-size:15px;line-height:1.2;letter-spacing:.07em}
+@media (max-width:380px){header a.shrink-0::after{font-size:12px}}
+header nav > ul > li > a.is-active{color:#fff !important;display:inline-flex;align-items:center;padding:.5rem 0 .35rem;border-bottom:2px solid #8fb8f5}
+#mobile-menu a.is-active,#mobile-menu button.is-active{color:#fff !important;font-weight:800;border-left:3px solid #8fb8f5;padding-left:.6rem}
+@keyframes bpFade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-fade{opacity:0;animation:bpFade .8s ease forwards}
+.hero-d1{animation-delay:.12s}.hero-d2{animation-delay:.24s}.hero-d3{animation-delay:.36s}.hero-d4{animation-delay:.5s}
+@media (prefers-reduced-motion:reduce){.hero-fade{opacity:1;animation:none}}
