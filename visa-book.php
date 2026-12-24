@@ -52,6 +52,10 @@ $date  = clean($_POST['date'] ?? '', 10);
 $time  = clean($_POST['time'] ?? '', 5);
 $tz    = clean($_POST['tz'] ?? '', 60);
 $notes = clean($_POST['notes'] ?? '', 500);
+$portfolio = clean($_POST['portfolio'] ?? '', 200);
+$official  = clean($_POST['official'] ?? '', 3);
+$position  = clean($_POST['position'] ?? '', 120);
+$security  = clean($_POST['security'] ?? '', 3);
 
 if (mb_strlen($name) < 2) out(false, 'Please enter your full name.', 422);
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) out(false, 'Please enter a valid email address.', 422);
@@ -76,7 +80,10 @@ $teamBody = "New virtual meeting request (Head of Diplomacy)\n\n"
           . "Email: $email\n"
           . "Phone: $phone\n"
           . "Preferred time: $when\n"
-          . "Notes: " . ($notes !== '' ? $notes : '-') . "\n";
+                    . "Portfolio: $portfolio\n"
+          . "Government official: $official" . ($official === 'Yes' ? " ($position)" : '') . "\n"
+          . "Security and airport pickup: $security\n"
+. "Notes: " . ($notes !== '' ? $notes : '-') . "\n";
 $subjectTeam = mb_encode_mimeheader('New virtual meeting request - ' . $pkg, 'UTF-8');
 $sent = @mail(TEAM_EMAIL, $subjectTeam, $teamBody, $headers, $envelope);
 if (!$sent) out(false, 'We could not send your request right now. Please email ' . TEAM_EMAIL . '.', 500);

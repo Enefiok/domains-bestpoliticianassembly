@@ -555,9 +555,9 @@
 
                     <h3 class="text-base font-bold text-gray-900 border-l-4 border-[#1a3a6b] pl-3 uppercase pt-2">Social Media (optional)</h3>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div><label class="block text-sm font-bold text-gray-700 mb-1" for="fb">Facebook link</label><input type="url" name="Facebook_URL" id="fb" maxlength="300" placeholder="https://facebook.com/..." class="w-full p-3 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-[#1a3a6b] outline-none"></div>
-                        <div><label class="block text-sm font-bold text-gray-700 mb-1" for="ig">Instagram link</label><input type="url" name="Instagram_URL" id="ig" maxlength="300" placeholder="https://instagram.com/..." class="w-full p-3 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-[#1a3a6b] outline-none"></div>
-                        <div><label class="block text-sm font-bold text-gray-700 mb-1" for="tt">TikTok link</label><input type="url" name="TikTok_URL" id="tt" maxlength="300" placeholder="https://tiktok.com/@..." class="w-full p-3 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-[#1a3a6b] outline-none"></div>
+                        <div><label class="block text-sm font-bold text-gray-700 mb-1" for="fb">Facebook link</label><input type="text" inputmode="url" name="Facebook_URL" id="fb" maxlength="300" placeholder="https://facebook.com/..." class="w-full p-3 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-[#1a3a6b] outline-none"></div>
+                        <div><label class="block text-sm font-bold text-gray-700 mb-1" for="ig">Instagram link</label><input type="text" inputmode="url" name="Instagram_URL" id="ig" maxlength="300" placeholder="https://instagram.com/..." class="w-full p-3 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-[#1a3a6b] outline-none"></div>
+                        <div><label class="block text-sm font-bold text-gray-700 mb-1" for="tt">TikTok link</label><input type="text" inputmode="url" name="TikTok_URL" id="tt" maxlength="300" placeholder="https://tiktok.com/@..." class="w-full p-3 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-[#1a3a6b] outline-none"></div>
                     </div>
 
                     <h3 class="text-base font-bold text-gray-900 border-l-4 border-[#1a3a6b] pl-3 uppercase pt-2">Your Pitch</h3>
@@ -841,6 +841,25 @@
             });
         }
     </script>
-    <script src="script.js?v=2"></script>
+    <script src="script.js?v=3"></script>
+<script>
+document.querySelectorAll('#competition-form input[type="file"][name^="Photos"], #competition-form input[name="Profile_Photo"]').forEach(function (input) {
+  input.addEventListener('change', async function () {
+    try {
+      var out = new DataTransfer();
+      for (var f of input.files) {
+        if (!/^image\//.test(f.type) || f.size < 700000) { out.items.add(f); continue; }
+        var img = await createImageBitmap(f, { imageOrientation: 'from-image' });
+        var k = Math.min(1, 1600 / Math.max(img.width, img.height));
+        var c = document.createElement('canvas'); c.width = img.width * k; c.height = img.height * k;
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        var blob = await new Promise(function (r) { c.toBlob(r, 'image/jpeg', 0.85); });
+        out.items.add(new File([blob], f.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }));
+      }
+      input.files = out.files;
+    } catch (e) {}
+  });
+});
+</script>
 </body>
 </html>

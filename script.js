@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 document.addEventListener('contextmenu', (e) => {
-  e.preventDefault();
+  if (!e.target.closest('input, textarea')) e.preventDefault();
 });
 document.addEventListener('keydown', (e) => {
   if (

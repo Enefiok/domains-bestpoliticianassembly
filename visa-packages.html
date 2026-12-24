@@ -161,6 +161,7 @@
                         <li class="flex gap-3"><iconify-icon icon="lucide:check-circle" class="mt-0.5 text-lg shrink-0" style="color:#1a3a6b"></iconify-icon>Flight ticket</li>
                         <li class="flex gap-3"><iconify-icon icon="lucide:check-circle" class="mt-0.5 text-lg shrink-0" style="color:#1a3a6b"></iconify-icon>Letter of sponsorship</li>
                         <li class="flex gap-3"><iconify-icon icon="lucide:check-circle" class="mt-0.5 text-lg shrink-0" style="color:#1a3a6b"></iconify-icon>Embassy mobilisation and Emails</li>
+<li class="flex gap-3"><iconify-icon icon="lucide:check-circle" class="mt-0.5 text-lg shrink-0" style="color:#1a3a6b"></iconify-icon>75% Visa Approval</li>
                     </ul>
                     <div class="p-6 pt-0">
                         <button type="button" data-package="Premium Package" class="book-btn w-full rounded-xl py-3 text-sm font-extrabold uppercase tracking-wider text-white cursor-pointer hover:opacity-90" style="background:#1a3a6b">Book now</button>
@@ -178,6 +179,7 @@
                         <li class="flex gap-3"><iconify-icon icon="lucide:check-circle" class="mt-0.5 text-lg shrink-0" style="color:#6b7280"></iconify-icon>VIP letter of Recommendation</li>
                         <li class="flex gap-3"><iconify-icon icon="lucide:check-circle" class="mt-0.5 text-lg shrink-0" style="color:#6b7280"></iconify-icon>Slot for Personal Assistant</li>
                         <li class="flex gap-3"><iconify-icon icon="lucide:check-circle" class="mt-0.5 text-lg shrink-0" style="color:#6b7280"></iconify-icon>Paid Flight for a Personal Assistant</li>
+<li class="flex gap-3"><iconify-icon icon="lucide:check-circle" class="mt-0.5 text-lg shrink-0" style="color:#6b7280"></iconify-icon>80% Visa Approval</li>
                     </ul>
                     <div class="p-6 pt-0">
                         <button type="button" data-package="VIP Package" class="book-btn w-full rounded-xl py-3 text-sm font-extrabold uppercase tracking-wider text-white cursor-pointer hover:opacity-90" style="background:#6b7280">Book now</button>
@@ -245,7 +247,22 @@
                 </div>
             </div>
             <p class="text-xs text-gray-500">Times are in Washington, D.C. time (Eastern Time). <span id="b-tz-label" class="hidden"></span></p>
-            <div>
+                        <div>
+                <label class="block text-sm font-semibold text-gray-700" for="b-portfolio">What's your portfolio?</label>
+                <input id="b-portfolio" name="portfolio" type="text" required maxlength="200" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2">
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700">Are you a government official?</label>
+                    <select name="official" required class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2" onchange="var p=document.getElementById('b-pos');p.classList.toggle('hidden',this.value!=='Yes');p.required=this.value==='Yes'"><option value="">Select</option><option>Yes</option><option>No</option></select>
+                    <input id="b-pos" name="position" type="text" maxlength="120" placeholder="Your position" class="hidden mt-2 w-full rounded-lg border border-gray-300 px-3 py-2">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700">Private security and airport pickup?</label>
+                    <select name="security" required class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2"><option value="">Select</option><option>Yes</option><option>No</option></select>
+                </div>
+            </div>
+<div>
                 <label class="block text-sm font-semibold text-gray-700" for="b-notes">Anything we should know? (optional)</label>
                 <textarea id="b-notes" name="notes" rows="3" maxlength="500" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2"></textarea>
             </div>
@@ -398,6 +415,6 @@
     });
 })();
 </script>
-    <script src="script.js?v=2"></script>
+    <script src="script.js?v=3"></script>
 </body>
 </html>

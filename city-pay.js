@@ -1,5 +1,5 @@
 (function () {
-  var m = location.pathname.match(/payment-(bangkok|bucharest|brussels)/i);
+  var m = location.pathname.match(/payment-(bangkok|warsaw|belgrade|bucharest|brussels)/i);
   if (!m) return;
   var city = m[1].toLowerCase();
   var plan = 0;

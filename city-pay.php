@@ -11,7 +11,7 @@ function cityOut(array $d, int $c = 200): void { http_response_code($c); echo js
 
 // Server-side price list: only these amounts and cities are accepted
 const CITY_PLANS  = [125, 250, 299, 300, 399, 599, 699];
-const CITY_NAMES  = ['bangkok' => 'Bangkok', 'bucharest' => 'Bucharest', 'brussels' => 'Brussels'];
+const CITY_NAMES  = ['bangkok' => 'Bangkok', 'warsaw' => 'Warsaw', 'belgrade' => 'Belgrade', 'bucharest' => 'Bucharest', 'brussels' => 'Brussels'];
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') cityOut(['error' => 'Invalid request.'], 405);
 if (!compSameOrigin()) cityOut(['error' => 'Invalid request.'], 403);
