@@ -108,7 +108,7 @@ document.addEventListener('keydown', (e) => {
     });
 })();
 console.log('%c Best Politicians', 'background: #1a3a6b; color: white; font-size: 20px; font-weight: bold; padding: 10px; border-radius: 5px;');
-console.log('%c Thank you for visiting! Need help? Contact us at info@bestpoliticians.org', 'font-size: 14px;');
+console.log('%c Thank you for visiting! Need help? Contact us at info@bestpoliticianassembly.org', 'font-size: 14px;');
 /* bpa-2026-12-22 active nav link */
 document.addEventListener('DOMContentLoaded', function () {
   var page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();

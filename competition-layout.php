@@ -32,7 +32,7 @@ function compPageStart(string $title, bool $noindex = true): void
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body class="bg-white text-gray-800">
 <header class="sticky top-0 z-50 bg-[#1a3a6b] shadow-sm" role="banner">
