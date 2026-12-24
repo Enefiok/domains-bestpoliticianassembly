@@ -861,5 +861,17 @@ document.querySelectorAll('#competition-form input[type="file"][name^="Photos"],
   });
 });
 </script>
+<script>
+document.getElementById('competition-form').addEventListener('submit', function (e) {
+  if (e.defaultPrevented) return;
+  var v = this.querySelector('input[name="Video"]');
+  var mb = v && v.files[0] ? Math.ceil(v.files[0].size / 1048576) : 0;
+  var n = document.createElement('p');
+  n.setAttribute('role', 'status');
+  n.style.cssText = 'margin-top:12px;font-weight:bold;color:#1a3a6b;text-align:center';
+  n.textContent = 'Uploading your files' + (mb ? ' (video: ' + mb + ' MB)' : '') + '. This can take several minutes. Please keep this page open.';
+  this.appendChild(n);
+});
+</script>
 </body>
 </html>
