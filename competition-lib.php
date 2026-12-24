@@ -356,6 +356,7 @@ function compSendMail(array $env, string $toEmail, string $toName, array $mail, 
     if ($bcc !== '' && strcasecmp($bcc, $toEmail) !== 0) {
         $m->addBCC($bcc);
     }
+    if (!empty($mail['flyer'])) { $m->addStringAttachment($mail['flyer'], 'Best-Politicians-Assembly-Flyer.jpg', 'base64', 'image/jpeg'); }
     $m->Subject = $mail['subject'];
     $m->Body    = $mail['html'];
     $m->AltBody = $mail['alt'];
@@ -375,7 +376,18 @@ function compSendApplicationEmails(array $env, array $app): void
         error_log('competition: supervisor email failed for ' . $app['app_code'] . ': ' . $e->getMessage());
     }
     try {
-        compSendMail($env, (string)$app['email'], trim($app['first_name'] . ' ' . $app['last_name']), buildApplicantConfirmEmail($d, $app), $bcc);
+        $mail = buildApplicantConfirmEmail($d, $app);
+        if (!empty($app['profile_photo'])) {
+            require_once __DIR__ . '/flyer.php';
+            $mail['flyer'] = bpMakeFlyer([
+                'photo'    => compUploadDir($env) . '/' . $app['profile_photo'],
+                'name'     => trim($app['first_name'] . ' ' . $app['last_name']),
+                'location' => 'BANGKOK, THAILAND',
+                'date'     => '26TH-28TH MARCH, 2027',
+                'logo'     => __DIR__ . '/assets/images/logo-dark.png',
+            ]);
+        }
+        compSendMail($env, (string)$app['email'], trim($app['first_name'] . ' ' . $app['last_name']), $mail, $bcc);
     } catch (Throwable $e) {
         error_log('competition: applicant email failed for ' . $app['app_code'] . ': ' . $e->getMessage());
     }
