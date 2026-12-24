@@ -11,6 +11,7 @@ use PHPMailer\PHPMailer\PHPMailer;
 require_once __DIR__ . '/phpmailer/Exception.php';
 require_once __DIR__ . '/phpmailer/PHPMailer.php';
 require_once __DIR__ . '/phpmailer/SMTP.php';
+require_once __DIR__ . '/email-footer.php';
 
 // The .env file lives one folder ABOVE public_html (not reachable from the web)
 function envPath(): string
@@ -40,7 +41,7 @@ function loadEnv(string $path): array
 
 function makeMailer(array $env): PHPMailer
 {
-    $m = new PHPMailer(true);
+    $m = new BpMailer(true);
     $m->isSMTP();
     $m->Host       = $env['SMTP_HOST'];
     $m->SMTPAuth   = true;
