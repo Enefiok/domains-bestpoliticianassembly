@@ -85,7 +85,7 @@ $teamBody = "New virtual meeting request (Head of Diplomacy)\n\n"
           . "Security and airport pickup: $security\n"
 . "Notes: " . ($notes !== '' ? $notes : '-') . "\n";
 $subjectTeam = mb_encode_mimeheader('New virtual meeting request - ' . $pkg, 'UTF-8');
-$sent = bpSend(TEAM_EMAIL, 'New virtual meeting request - ' . $pkg, $teamBody, $email);
+$sent = @mail(TEAM_EMAIL, $subjectTeam, $teamBody, $headers, $envelope);
 if (!$sent) out(false, 'We could not send your request right now. Please email ' . TEAM_EMAIL . '.', 500);
 
 $hits[] = time();
@@ -99,24 +99,6 @@ $clientBody = "Hello $name,\n\n"
 $subjectClient = mb_encode_mimeheader('Your virtual meeting request - Best Politicians Assembly', 'UTF-8');
 $clientHeaders = "From: Best Politicians Assembly <" . FROM_EMAIL . ">\r\n"
                . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n";
-bpSend($email, 'Your virtual meeting request - Best Politicians Assembly', $clientBody);
+@mail($email, $subjectClient, $clientBody, $clientHeaders, $envelope);
 
 out(true, 'Request received. Check your email for confirmation; our team will confirm your slot shortly.');
-
-function bpSend(string $to, string $subject, string $text, string $replyTo = ''): bool {
-    try {
-        if (!defined('APP_MAIL')) define('APP_MAIL', true);
-        require_once __DIR__ . '/lib.php';
-        $m = makeMailer(loadEnv(envPath()));
-        $m->addAddress($to);
-        if ($replyTo !== '') $m->addReplyTo($replyTo);
-        $m->Subject = $subject;
-        $m->Body = '<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;">' . nl2br(htmlspecialchars($text, ENT_QUOTES, 'UTF-8')) . '</div>';
-        $m->AltBody = $text;
-        $m->send();
-        return true;
-    } catch (Throwable $e) {
-        error_log('visa-book mail: ' . $e->getMessage());
-        return false;
-    }
-}

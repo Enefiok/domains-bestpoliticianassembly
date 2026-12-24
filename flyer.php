@@ -180,7 +180,7 @@ function bpMakeFlyer(array $o): ?string
         bpText($im, 'GENERATIONS OF', 68, 56, 1266, $white, $black);
         bpText($im, 'POLITICIANS', 68, 56, 1342, $light, $black);
 
-        bpText($im, 'bestpoliticianassembly.org  |  Instagram: @bestpoliticians2026  |  TikTok: @user8540388832663', 15, 56, 1406, $soft, $reg);
+        bpText($im, 'bestpoliticianassembly.org', 24, 56, 1406, $soft, $reg);
 
         ob_start();
         imagejpeg($im, null, 90);
