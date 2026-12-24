@@ -30,6 +30,7 @@ function bpVenues(): array
         'BANGKOK'   => '',
         'WARSAW'    => '',
         'BELGRADE'  => '',
+        'LONDON'  => '',
     ];
 }
 
