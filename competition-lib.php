@@ -306,7 +306,7 @@ function flwCreatePayment(array $env, string $txRef, float $amount, string $emai
         'amount'          => $amount,
         'currency'        => 'USD',
         'redirect_url'    => $site . '/flw-callback.php',
-        'payment_options' => 'card', // the terms say card only
+        'payment_options' => 'card, applepay, googlepay', // card and card-based wallets
         'customer'        => ['email' => $email, 'name' => $name],
         'customizations'  => ['title' => $title, 'logo' => $site . '/assets/images/logo-main.png'],
         'meta'            => $meta,
