@@ -499,7 +499,7 @@
                         </div>
                         <div>
                             <label class="block text-sm font-bold text-gray-700 mb-1">Level / Year <span class="text-red-500">*</span></label>
-                            <input type="text" name="Level_Year" placeholder="e.g. 300 Level" required maxlength="60" class="w-full p-3 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-[#1a3a6b] outline-none">
+                            <input type="text" name="Level_Year" placeholder="e.g. 300 Level, or Graduated 2023" required maxlength="60" class="w-full p-3 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-[#1a3a6b] outline-none">
                         </div>
                     </div>
 
@@ -565,7 +565,7 @@
                         <p class="mt-1 text-xs text-gray-500">Up to 5 pictures (JPG, PNG or WebP), maximum 5MB each.</p>
                     </div>
 
-                    <h3 class="text-base font-bold text-gray-900 border-l-4 border-[#1a3a6b] pl-3 uppercase pt-2">Social Media (optional)</h3>
+                    <h3 class="text-base font-bold text-gray-900 border-l-4 border-[#1a3a6b] pl-3 uppercase pt-2">Social Media (at least one link required) <span class="text-red-500">*</span></h3>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div><label class="block text-sm font-bold text-gray-700 mb-1" for="fb">Facebook link</label><input type="text" inputmode="url" name="Facebook_URL" id="fb" maxlength="300" placeholder="https://facebook.com/..." class="w-full p-3 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-[#1a3a6b] outline-none"></div>
                         <div><label class="block text-sm font-bold text-gray-700 mb-1" for="ig">Instagram link</label><input type="text" inputmode="url" name="Instagram_URL" id="ig" maxlength="300" placeholder="https://instagram.com/..." class="w-full p-3 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-[#1a3a6b] outline-none"></div>
@@ -887,6 +887,19 @@ document.getElementById('competition-form').addEventListener('submit', function 
   n.textContent = 'Uploading your files' + (mb ? ' (video: ' + mb + ' MB)' : '') + '. This can take several minutes. Please keep this page open.';
   this.appendChild(n);
 });
+</script>
+<script>
+(function () {
+  var f = ['fb', 'ig', 'tt'].map(function (i) { return document.getElementById(i); });
+  if (!f[0] || !f[1] || !f[2]) return;
+  function check() {
+    var any = f.some(function (x) { return x.value.trim() !== ''; });
+    f[0].setCustomValidity(any ? '' : 'Add at least one social media link: Facebook, Instagram or TikTok.');
+  }
+  f.forEach(function (x) { x.addEventListener('input', check); });
+  document.getElementById('competition-form').addEventListener('click', check);
+  check();
+})();
 </script>
 </body>
 </html>

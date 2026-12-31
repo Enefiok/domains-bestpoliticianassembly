@@ -162,6 +162,9 @@ function compSocialUrl(string $v, array $hosts, string $label): ?string
 $fbUrl = compSocialUrl($fbUrl, ['facebook.com', 'fb.com', 'fb.me'], 'Facebook');
 $igUrl = compSocialUrl($igUrl, ['instagram.com'], 'Instagram');
 $ttUrl = compSocialUrl($ttUrl, ['tiktok.com'], 'TikTok');
+if ($fbUrl === null && $igUrl === null && $ttUrl === null) {
+    compFail('Please go back and add at least one social media link (Facebook, Instagram or TikTok).');
+}
 
 // Disability access (free application)
 if (!in_array($disAnswer, ['Yes', 'No', 'Prefer not to say'], true)) {
