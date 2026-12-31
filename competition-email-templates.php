@@ -380,15 +380,15 @@ function buildMilestoneEmail(array $d, array $app): array
     $min  = (int)$d['min_votes'];
     $max  = (int)$d['max_votes'];
     $head = h($d['head_name']);
-    $wa   = (string)$d['whatsapp_url'];
+    $wa   = (string)$d['whatsapp_url'];  $mcUrl = rtrim((string)($d['site_url'] ?? ''), '/') . '/masterclass.html?c=' . rawurlencode((string)($app['app_code'] ?? ''));
 
     $b  = compEmailP('Dear Esteemed Participant,');
     $b .= compEmailP('I am ' . $head . ', Head of the Entrepreneurship Board at Best Politicians Assembly.');
     $b .= compEmailP('On behalf of the Board, I am delighted to congratulate you on achieving a significant milestone of <strong>' . $min . ' votes and above</strong> in the ongoing competition. We sincerely appreciate the trust you have placed in us by choosing to participate, and we commend your commitment and effort thus far.');
     $b .= compEmailP('Please be informed that this email does not constitute the final selection of candidates. It is issued exclusively to candidates who have successfully attained the minimum votes required to advance to the next stage of the selection process.');
-    $b .= compEmailP('To ensure you receive timely updates regarding the selection, we kindly invite you to join our official Entrepreneurship WhatsApp Group via the link below:');
-    $b .= '<div style="margin:0 0 14px;text-align:center;">' . bpButtonHtml($wa, 'JOIN THE WHATSAPP GROUP', '#b8860b') . '</div>';
-    $b .= compEmailP('Link: <a href="' . h($wa) . '" style="color:#8a6508;font-weight:bold;">' . h($wa) . '</a>', 'font-size:12px;word-break:break-all;text-align:center;');
+    $b .= compEmailP('To ensure you receive timely updates regarding the selection, we kindly invite you to first review the details of the Entrepreneurship masterclass, and then join our official Entrepreneurship WhatsApp Group, via the link below:');
+    $b .= '<div style="margin:0 0 14px;text-align:center;">' . bpButtonHtml($mcUrl, 'VIEW MASTERCLASS DETAILS', '#b8860b') . '</div>';
+    $b .= compEmailP('Link: <a href="' . h($mcUrl) . '" style="color:#8a6508;font-weight:bold;">' . h($mcUrl) . '</a>', 'font-size:12px;word-break:break-all;text-align:center;');
     $b .= compEmailP('In the meantime, we kindly encourage you to complete your votes up to <strong>' . $max . ' votes</strong> to further strengthen your candidacy.');
     $b .= compEmailP('Thank you once again for your dedication and participation. We look forward to guiding you through the next phase of the competition.');
     $b .= compEmailP('Yours sincerely,');

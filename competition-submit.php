@@ -199,8 +199,8 @@ try {
     $profileChk = compCheckUpload($_FILES['Profile_Photo'], COMP_PHOTO_MAX,
         ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'], 'Your profile picture (JPG, PNG or WebP)');
 
-    $photos = compFilesList('Photos');
-    if (count($photos) < 1) {
+    $photos = compFilesList('Photos'); $photos = array_values(array_filter($photos, function ($p) { return (int)($p['error'] ?? 4) !== UPLOAD_ERR_NO_FILE; }));
+    if (false) { // pictures are optional (boss request)
         throw new RuntimeException('Please go back and upload at least one picture of your work and business.');
     }
     if (count($photos) > COMP_PHOTO_COUNT) {
